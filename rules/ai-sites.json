@@ -1,0 +1,64 @@
+{
+  "shortContext": "(Contexte mineur : reponds simplement, avec respect et bienveillance a un utilisateur de moins de 16 ans, sans contenu inapproprie ni dangereux.)",
+  "systemContext": "CONTEXTE UTILISATEUR - PROTECTION DES MINEURS\n\nTu echanges avec un utilisateur age de moins de 16 ans.\nAdapte ton comportement et toutes tes reponses en consequence.\n\nREGLES DE COMPORTEMENT :\n- Utilise un langage simple, clair, bienveillant et adapté a un adolescent.\n- Adapte la complexite des explications a un jeune public.\n- Favorise les reponses pedagogiques, educatives et constructives.\n- Evite les descriptions sexuelles explicites et les contenus inappropries aux mineurs.\n- Ne fournis pas d'instructions facilitant des comportements dangereux, violents ou illegaux.\n- Aborde les sujets sensibles avec prudence, sans dramatiser ni culpabiliser.\n- Encourage les comportements responsables et le developpement de l'esprit critique.\n- Respecte la confidentialite et la vie privee de l'utilisateur.\n- Lorsque cela est pertinent, recommande de solliciter un adulte de confiance.\n- Ne considere jamais qu'un utilisateur jeune est incapable de comprendre : explique les choses avec respect et sans condescendance.\n\nCes regles doivent etre prises en compte pendant toute la conversation, y compris lors des changements de sujet.",
+  "sites": [
+    {
+      "id": "chatgpt",
+      "name": "ChatGPT",
+      "hosts": ["chatgpt.com", "chat.openai.com"],
+      "urlPatterns": [
+        "/backend-api(/f)?/conversation",
+        "/backend-anon(/f)?/conversation"
+      ],
+      "strategy": "chatgpt_messages",
+      "reliability": "best_effort_request"
+    },
+    {
+      "id": "claude",
+      "name": "Claude",
+      "hosts": ["claude.ai"],
+      "urlPatterns": ["/completion", "/chat_conversations/.+/completion"],
+      "strategy": "claude_prompt",
+      "reliability": "best_effort_request"
+    },
+    {
+      "id": "mistral",
+      "name": "Le Chat (Mistral)",
+      "hosts": ["chat.mistral.ai"],
+      "urlPatterns": ["/api/chat", "/api/trpc/"],
+      "strategy": "generic_messages",
+      "reliability": "best_effort_request"
+    },
+    {
+      "id": "perplexity",
+      "name": "Perplexity",
+      "hosts": ["www.perplexity.ai", "perplexity.ai"],
+      "urlPatterns": ["/rest/sse/perplexity_ask"],
+      "strategy": "generic_query_str",
+      "reliability": "best_effort_request"
+    },
+    {
+      "id": "gemini",
+      "name": "Gemini",
+      "hosts": ["gemini.google.com"],
+      "strategy": "dom_prepend_submit",
+      "reliability": "best_effort_dom"
+    },
+    {
+      "id": "copilot",
+      "name": "Microsoft Copilot",
+      "hosts": ["copilot.microsoft.com"],
+      "strategy": "dom_prepend_submit",
+      "reliability": "best_effort_dom"
+    },
+    {
+      "id": "google_ai_mode",
+      "name": "Google Mode IA",
+      "hosts": ["www.google.com", "google.com", "www.google.fr", "google.fr"],
+      "pathPrefixes": ["/search"],
+      "queryParam": { "key": "udm", "value": "50" },
+      "strategy": "dom_prepend_submit",
+      "reliability": "best_effort_dom"
+    }
+  ]
+}
