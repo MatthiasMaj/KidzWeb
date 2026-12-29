@@ -1,0 +1,35 @@
+{
+  "blockedDomains": [
+    "accounts.google.com",
+    "myaccount.google.com",
+    "appleid.apple.com",
+    "idmsa.apple.com",
+    "login.microsoftonline.com",
+    "login.live.com",
+    "signup.live.com",
+    "auth0.com",
+    "discord.com/login",
+    "discord.com/register",
+    "github.com/login",
+    "github.com/signup",
+    "www.facebook.com/login",
+    "www.instagram.com/accounts",
+    "www.tiktok.com/login",
+    "x.com/i/flow/login",
+    "twitter.com/i/flow/login",
+    "www.reddit.com/login",
+    "www.reddit.com/register",
+    "www.snapchat.com/add"
+  ],
+  "blockedPathPatterns": [
+    "/(login|signin|sign-in|log-in|signup|sign-up|register|create-account|inscription|connexion|oauth|oauth2|authorize|sso)(/|$|\\?)"
+  ],
+  "allowlistDomains": [
+    "fr.wikipedia.org",
+    "en.wikipedia.org",
+    "www.vikidia.org",
+    "fr.vikidia.org",
+    "www.lumni.fr",
+    "education.gouv.fr"
+  ]
+}
