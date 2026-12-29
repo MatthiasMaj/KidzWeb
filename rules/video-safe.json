@@ -1,0 +1,62 @@
+{
+  "youtube": {
+    "hosts": [
+      "www.youtube.com",
+      "youtube.com",
+      "m.youtube.com",
+      "www.youtube-nocookie.com"
+    ],
+    "restrictHeader": {
+      "name": "YouTube-Restrict",
+      "value": "Strict"
+    },
+    "redirectShorts": true,
+    "hideSelectors": [
+      "#comments",
+      "ytd-comments",
+      "ytm-comment-section-renderer",
+      "ytd-engagement-panel-section-list-renderer[target-id='engagement-panel-comments-section']",
+      "#chat",
+      "ytd-live-chat-frame",
+      "ytd-live-chat-renderer"
+    ],
+    "badgeText": "Mode video protege (strict, sans commentaires)"
+  },
+  "dailymotion": {
+    "hosts": [
+      "www.dailymotion.com",
+      "dailymotion.com"
+    ],
+    "forceCookie": {
+      "name": "ff",
+      "value": "on"
+    },
+    "hideSelectors": [
+      "[data-testid='comments-section']",
+      ".dmp_Comments"
+    ],
+    "badgeText": "Mode video protege (filtre famille actif)"
+  },
+  "twitch": {
+    "hosts": [
+      "www.twitch.tv",
+      "twitch.tv",
+      "m.twitch.tv"
+    ],
+    "blockedPathPrefixes": [
+      "/directory/category/pools-hot-tubs-and-beaches",
+      "/directory/category/hot-tubs",
+      "/directory/category/slots",
+      "/directory/category/virtual-casino"
+    ],
+    "hideSelectors": [
+      ".right-column",
+      ".chat-shell",
+      ".stream-chat",
+      "[data-a-target='right-column-chat-bar']",
+      "[data-test-selector='chat-room-component-layout']",
+      "[data-a-target='chat-scroller']"
+    ],
+    "badgeText": "Mode video protege (chat desactive)"
+  }
+}
