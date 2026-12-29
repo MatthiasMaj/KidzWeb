@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self'; script-src 'self';"
+    />
+    <title>KidzWeb</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <nav class="tab-bar" aria-label="Onglets">
+      <div id="tabs-list" class="tabs-list"></div>
+      <button id="btn-new-tab" class="btn-new-tab" title="Nouvel onglet (Ctrl+T)">+</button>
+    </nav>
+
+    <header class="toolbar">
+      <div class="nav-buttons">
+        <button id="btn-back" title="Retour" disabled>&#8592;</button>
+        <button id="btn-forward" title="Avancer" disabled>&#8594;</button>
+        <button id="btn-reload" title="Recharger">&#8635;</button>
+        <button id="btn-home" title="Accueil">&#8962;</button>
+      </div>
+
+      <form id="address-form" class="address-form">
+        <span class="shield" title="Navigation protegee">Bouclier actif</span>
+        <input
+          id="address-input"
+          type="text"
+          placeholder="Cherche quelque chose ou tape une adresse..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </form>
+
+      <div id="ai-pill" class="ai-pill hidden" title="Contexte moins de 16 ans injecte">
+        IA -16 ans
+      </div>
+    </header>
+    <script src="renderer.js"></script>
+  </body>
+</html>
