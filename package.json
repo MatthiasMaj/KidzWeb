@@ -1,0 +1,73 @@
+{
+  "name": "kidzweb",
+  "productName": "KidzWeb",
+  "version": "0.1.0",
+  "description": "Navigateur web open source sécurisé pour les enfants et ados (-16 ans), zéro configuration.",
+  "main": "src/main.js",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MatthiasMaj/KidzWeb.git"
+  },
+  "homepage": "https://matthiasmaj.github.io/KidzWeb/",
+  "scripts": {
+    "start": "electron .",
+    "dist:linux": "electron-builder --linux AppImage deb",
+    "dist:win": "electron-builder --win nsis",
+    "dist:mac": "electron-builder --mac dmg zip"
+  },
+  "build": {
+    "appId": "org.kidzweb.browser",
+    "productName": "KidzWeb",
+    "copyright": "Copyright © 2026 KidzWeb Contributors",
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "rules/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "MatthiasMaj",
+        "repo": "KidzWeb"
+      }
+    ],
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "icon": "assets/icon.png",
+      "category": "Network;WebBrowser;",
+      "maintainer": "MatthiasMaj <https://github.com/MatthiasMaj/KidzWeb>"
+    },
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "icon": "assets/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "icon": "assets/icon.png",
+      "category": "public.app-category.education"
+    }
+  },
+  "devDependencies": {
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8"
+  }
+}
