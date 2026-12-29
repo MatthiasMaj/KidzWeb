@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KidzWeb — Le navigateur web coloré et sûr pour les moins de 16 ans</title>
+    <meta
+      name="description"
+      content="KidzWeb est un navigateur web open source basé sur Chromium, zéro configuration, pensé pour les enfants et ados : DNS famille, SafeSearch forcé, sans compte, bouclier IA -16 ans et mode vidéo protégé."
+    />
+    <link rel="icon" type="image/png" href="assets/icon.png" />
+    <style>
+      :root {
+        --teal: #0d9488;
+        --emerald: #10b981;
+        --blue: #2563eb;
+        --violet: #7c3aed;
+        --pink: #ec4899;
+        --orange: #f97316;
+        --amber: #f59e0b;
+        --ink: #0f172a;
+        --muted: #334155;
+        --card: rgba(255, 255, 255, 0.9);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(760px 520px at 6% 4%, rgba(16, 185, 129, 0.30), transparent 62%),
+          radial-gradient(700px 500px at 94% 6%, rgba(124, 58, 237, 0.28), transparent 60%),
+          radial-gradient(760px 520px at 88% 84%, rgba(249, 115, 22, 0.22), transparent 62%),
+          radial-gradient(640px 460px at 10% 88%, rgba(6, 182, 212, 0.24), transparent 60%),
+          linear-gradient(150deg, #ecfeff 0%, #f5f3ff 48%, #fff7ed 100%);
+        line-height: 1.55;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1040px;
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: var(--ink);
+      }
+
+      .brand img {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        box-shadow: 0 8px 20px rgba(13, 148, 136, 0.28);
+      }
+
+      .brand span {
+        font-size: 22px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .brand em {
+        font-style: normal;
+        background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .nav-links a {
+        color: #1e293b;
+        text-decoration: none;
+      }
+
+      .nav-links a:hover {
+        color: var(--violet);
+      }
+
+      .hero {
+        text-align: center;
+        padding: 36px 0 44px;
+      }
+
+      .eyebrow {
+        display: inline-block;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
+        color: #ffffff;
+        font-size: 12.5px;
+        font-weight: 700;
+        margin-bottom: 18px;
+        box-shadow: 0 8px 18px rgba(37, 99, 235, 0.22);
+      }
+
+      h1 {
+        margin: 0 auto 14px;
+        max-width: 780px;
+        font-size: clamp(34px, 5.2vw, 56px);
+        line-height: 1.07;
+        font-weight: 900;
+        letter-spacing: -0.03em;
+        background: linear-gradient(100deg, #0f766e 0%, #2563eb 36%, #7c3aed 68%, #ec4899 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .lead {
+        margin: 0 auto 28px;
+        max-width: 650px;
+        font-size: 18px;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .download-panel {
+        max-width: 620px;
+        margin: 0 auto;
+        padding: 22px;
+        border-radius: 24px;
+        background: rgba(255, 255, 255, 0.9);
+        border: 2px solid #ffffff;
+        box-shadow: 0 18px 44px rgba(15, 23, 42, 0.10);
+      }
+
+      .os-detected {
+        font-size: 13px;
+        font-weight: 700;
+        color: #4338ca;
+        margin-bottom: 12px;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: 100%;
+        padding: 15px 22px;
+        border-radius: 16px;
+        font-size: 17px;
+        font-weight: 800;
+        text-decoration: none;
+        color: #ffffff;
+        background: linear-gradient(135deg, #0d9488, #2563eb, #7c3aed);
+        box-shadow: 0 12px 26px rgba(37, 99, 235, 0.28);
+        transition: transform 0.14s ease, filter 0.14s ease;
+      }
+
+      .btn-primary:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+      }
+
+      .download-meta {
+        margin-top: 10px;
+        font-size: 12.5px;
+        color: #475569;
+      }
+
+      .other-os {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .os-pill {
+        padding: 7px 13px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-decoration: none;
+        color: #1e293b;
+        background: #f1f5f9;
+        border: 1px solid #cbd5e1;
+      }
+
+      .os-pill:hover {
+        background: #e2e8f0;
+      }
+
+      section {
+        padding: 26px 0;
+      }
+
+      .section-title {
+        text-align: center;
+        margin: 0 0 8px;
+        font-size: 28px;
+        font-weight: 900;
+        letter-spacing: -0.02em;
+      }
+
+      .section-sub {
+        text-align: center;
+        margin: 0 auto 24px;
+        max-width: 600px;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 16px;
+      }
+
+      .feature-card {
+        padding: 20px;
+        border-radius: 20px;
+        color: #ffffff;
+        box-shadow: 0 12px 26px rgba(15, 23, 42, 0.12);
+      }
+
+      .fc-1 { background: linear-gradient(135deg, #0d9488, #10b981); }
+      .fc-2 { background: linear-gradient(135deg, #2563eb, #06b6d4); }
+      .fc-3 { background: linear-gradient(135deg, #7c3aed, #ec4899); }
+      .fc-4 { background: linear-gradient(135deg, #e11d48, #f97316); }
+      .fc-5 { background: linear-gradient(135deg, #059669, #0284c7); }
+      .fc-6 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
+
+      .feature-card h3 {
+        margin: 0 0 6px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .feature-card p {
+        margin: 0;
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.94);
+      }
+
+      .install-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+
+      .install-card {
+        background: var(--card);
+        border: 2px solid #ffffff;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      }
+
+      .install-card.highlight {
+        border-color: var(--violet);
+        box-shadow: 0 14px 30px rgba(124, 58, 237, 0.16);
+      }
+
+      .install-card h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .install-card ol {
+        margin: 0;
+        padding-left: 18px;
+        font-size: 14px;
+        color: #334155;
+      }
+
+      .install-card li {
+        margin-bottom: 6px;
+      }
+
+      code {
+        background: #e2e8f0;
+        padding: 2px 6px;
+        border-radius: 6px;
+        font-size: 12.5px;
+      }
+
+      pre {
+        background: #0f172a;
+        color: #f8fafc;
+        padding: 12px 14px;
+        border-radius: 12px;
+        overflow-x: auto;
+        font-size: 12.5px;
+        margin: 10px 0 0;
+      }
+
+      .how-box {
+        background: var(--card);
+        border: 2px solid #ffffff;
+        border-radius: 22px;
+        padding: 24px;
+        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
+      }
+
+      footer {
+        text-align: center;
+        padding: 28px 20px 36px;
+        font-size: 13px;
+        color: #475569;
+        font-weight: 600;
+      }
+
+      footer a {
+        color: var(--teal);
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <a class="brand" href="#top">
+          <img src="assets/icon.png" alt="Logo KidzWeb" />
+          <span>Kidz<em>Web</em></span>
+        </a>
+        <nav class="nav-links">
+          <a href="#fonctionnalites">Protections</a>
+          <a href="#installation">Installer</a>
+          <a href="#fonctionnement">Comment ça marche</a>
+          <a href="https://github.com/MatthiasMaj/KidzWeb" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section class="hero">
+          <div class="eyebrow">Open source &bull; Zéro configuration &bull; Base Chromium</div>
+          <h1>Le navigateur web coloré et sûr pour les moins de 16 ans</h1>
+          <p class="lead">
+            Tout est déjà réglé en dur : DNS famille, SafeSearch forcé, zéro création de compte,
+            bouclier IA -16 ans et mode vidéo protégé. Installe-le et c'est prêt.
+          </p>
+
+          <div class="download-panel">
+            <div id="os-detected" class="os-detected">Détection de votre système...</div>
+            <a
+              id="primary-download"
+              class="btn-primary"
+              href="https://github.com/MatthiasMaj/KidzWeb/releases"
+              target="_blank"
+              rel="noopener"
+            >
+              Télécharger KidzWeb
+            </a>
+            <div id="download-meta" class="download-meta">
+              Windows (.exe), macOS (.dmg / .zip) et Linux (.AppImage / .deb)
+            </div>
+            <div class="other-os">
+              <a id="dl-win" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Windows (.exe)</a>
+              <a id="dl-mac" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">macOS (.dmg)</a>
+              <a id="dl-linux-appimage" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Linux (.AppImage)</a>
+              <a id="dl-linux-deb" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Linux (.deb)</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="fonctionnalites">
+          <h2 class="section-title">Tout est protégé par défaut</h2>
+          <p class="section-sub">Pas de menu complexe ni 50 réglages à cocher : chaque garde-fou est intégré directement dans le navigateur.</p>
+          <div class="grid">
+            <article class="feature-card fc-1">
+              <h3>DNS famille intégré</h3>
+              <p>Filtre les contenus adultes dès la couche réseau grâce à Cloudflare for Families (DoH), sans toucher à la box internet.</p>
+            </article>
+            <article class="feature-card fc-2">
+              <h3>SafeSearch verrouillé</h3>
+              <p>Google SafeSearch forcé par défaut, ainsi que Bing, DuckDuckGo et Yahoo. Les résultats explicites sont filtrés automatiquement.</p>
+            </article>
+            <article class="feature-card fc-3">
+              <h3>Bouclier IA -16 ans</h3>
+              <p>Transmet automatiquement un contexte mineur sur les assistants IA compatibles (ChatGPT, Claude, Mistral, Perplexity, Gemini, Copilot, Google Mode IA).</p>
+            </article>
+            <article class="feature-card fc-4">
+              <h3>Vidéos encadrées</h3>
+              <p>Mode restreint strict sur YouTube (sans commentaires ni Shorts infinis), filtre famille Dailymotion et chat masqué sur Twitch.</p>
+            </article>
+            <article class="feature-card fc-5">
+              <h3>Zéro compte / zéro login</h3>
+              <p>Bloque les pages de connexion, d'inscription et les SSO (Google, Apple, Microsoft) et désactive les champs mot de passe.</p>
+            </article>
+            <article class="feature-card fc-6">
+              <h3>Vie privée &amp; anti-bidouille</h3>
+              <p>Session 100 % éphémère en mémoire, zéro télémétrie, pas de DevTools, pas de téléchargements et permissions sensibles refusées.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="installation">
+          <h2 class="section-title">Comment installer KidzWeb</h2>
+          <p class="section-sub">Les installateurs sont générés automatiquement pour Windows, macOS et Linux via GitHub Actions.</p>
+          <div class="install-grid">
+            <article id="card-win" class="install-card">
+              <h3>Windows</h3>
+              <ol>
+                <li>Téléchargez le fichier <code>KidzWeb-Setup-*.exe</code> depuis les Releases.</li>
+                <li>Lancez l'installateur et suivez les étapes (raccourci créé automatiquement).</li>
+                <li>Ouvrez <strong>KidzWeb</strong> depuis le Bureau ou le menu Démarrer.</li>
+              </ol>
+            </article>
+            <article id="card-mac" class="install-card">
+              <h3>macOS (Apple Silicon &amp; Intel)</h3>
+              <ol>
+                <li>Téléchargez <code>KidzWeb-*.dmg</code> (version arm64 ou x64 selon votre Mac).</li>
+                <li>Glissez <strong>KidzWeb</strong> dans le dossier <em>Applications</em>.</li>
+                <li>Si macOS demande confirmation (app open source non signée), faites clic droit &rarr; <em>Ouvrir</em>.</li>
+              </ol>
+            </article>
+            <article id="card-linux" class="install-card">
+              <h3>Linux (Ubuntu, Debian, etc.)</h3>
+              <ol>
+                <li>Option simple : téléchargez et installez le paquet <code>.deb</code> :
+                  <pre>sudo apt install ./kidzweb_*.deb</pre>
+                </li>
+                <li>Ou utilisez l'<strong>AppImage</strong> :
+                  <pre>chmod +x KidzWeb-*.AppImage
+./KidzWeb-*.AppImage</pre>
+                </li>
+              </ol>
+            </article>
+          </div>
+        </section>
+
+        <section id="fonctionnement">
+          <div class="how-box">
+            <h2 class="section-title" style="margin-top:0;">Comment ça fonctionne sous le capot ?</h2>
+            <p class="section-sub" style="margin-bottom:14px;">
+              Une architecture transparente et facile à auditer par la communauté open source.
+            </p>
+            <p>
+              <strong>KidzWeb</strong> s'appuie sur <strong>Electron / Chromium</strong> avec des vues web isolées (<code>WebContentsView</code>, sandbox actif, <code>contextIsolation</code>) et des règles ouvertes en JSON dans le dossier <code>rules/</code> :
+            </p>
+            <ul>
+              <li><code>rules/safesearch.json</code> : force SafeSearch sur les moteurs de recherche.</li>
+              <li><code>rules/blocked-auth.json</code> : bloque les domaines OAuth/SSO et les chemins de connexion/inscription.</li>
+              <li><code>rules/ai-sites.json</code> : définit les adaptateurs IA et indique honnêtement leur niveau de fiabilité (<em>réseau</em> vs <em>chat</em>).</li>
+              <li><code>rules/video-safe.json</code> : en-têtes stricts, filtres famille et masquage des commentaires/chats.</li>
+            </ul>
+            <p style="margin-bottom:0; font-size:14px; color:#475569;">
+              <strong>Note importante :</strong> aucun navigateur seul ne peut empêcher un enfant d'ouvrir Chrome, Edge ou Safari sur le même ordinateur. Pour un verrouillage complet, utilisez KidzWeb avec un compte enfant système sans droits administrateur.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        KidzWeb &bull; Open source sous licence MIT &bull;
+        <a href="https://github.com/MatthiasMaj/KidzWeb" target="_blank" rel="noopener">Code source sur GitHub</a>
+        &bull;
+        <a href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Toutes les versions</a>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        const REPO = 'MatthiasMaj/KidzWeb';
+        const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
+        const API_LATEST = `https://api.github.com/repos/${REPO}/releases/latest`;
+
+        const osDetectedEl = document.getElementById('os-detected');
+        const primaryBtn = document.getElementById('primary-download');
+        const metaEl = document.getElementById('download-meta');
+
+        function detectOS() {
+          const uaData = navigator.userAgentData;
+          const platform = ((uaData && uaData.platform) || navigator.platform || '').toLowerCase();
+          const ua = (navigator.userAgent || '').toLowerCase();
+
+          if (platform.includes('win') || ua.includes('windows')) {
+            return { id: 'win', label: 'Windows', cardId: 'card-win' };
+          }
+          if (platform.includes('mac') || ua.includes('macintosh') || ua.includes('mac os')) {
+            const isArm = ua.includes('arm') || ua.includes('apple');
+            return { id: 'mac', label: 'macOS', archHint: isArm ? 'arm64' : '', cardId: 'card-mac' };
+          }
+          if (platform.includes('linux') || ua.includes('linux')) {
+            return { id: 'linux', label: 'Linux', cardId: 'card-linux' };
+          }
+          return { id: 'unknown', label: 'Votre ordinateur', cardId: null };
+        }
+
+        const detected = detectOS();
+        if (detected.cardId) {
+          const card = document.getElementById(detected.cardId);
+          if (card) card.classList.add('highlight');
+        }
+
+        if (detected.id === 'unknown') {
+          osDetectedEl.textContent = 'Choisissez la version adaptée à votre ordinateur';
+        } else {
+          osDetectedEl.textContent = `Système détecté : ${detected.label}`;
+          primaryBtn.textContent = `Télécharger KidzWeb pour ${detected.label}`;
+        }
+
+        function pickAsset(assets, predicate) {
+          return assets.find((a) => predicate(a.name.toLowerCase()));
+        }
+
+        fetch(API_LATEST)
+          .then((res) => (res.ok ? res.json() : null))
+          .then((release) => {
+            if (!release || !Array.isArray(release.assets) || release.assets.length === 0) {
+              metaEl.textContent =
+                'Bientôt disponible — consultez les Releases GitHub pour les derniers installateurs.';
+              return;
+            }
+
+            const assets = release.assets;
+            const winAsset = pickAsset(assets, (n) => n.endsWith('.exe'));
+            const macArmAsset = pickAsset(assets, (n) => n.endsWith('.dmg') && n.includes('arm64'));
+            const macIntelAsset = pickAsset(assets, (n) => n.endsWith('.dmg') && !n.includes('arm64'));
+            const macAsset = macArmAsset || macIntelAsset || pickAsset(assets, (n) => n.endsWith('.zip') && n.includes('mac'));
+            const linuxAppImage = pickAsset(assets, (n) => n.endsWith('.appimage'));
+            const linuxDeb = pickAsset(assets, (n) => n.endsWith('.deb'));
+
+            if (winAsset) document.getElementById('dl-win').href = winAsset.browser_download_url;
+            if (macAsset) document.getElementById('dl-mac').href = macAsset.browser_download_url;
+            if (linuxAppImage) document.getElementById('dl-linux-appimage').href = linuxAppImage.browser_download_url;
+            if (linuxDeb) document.getElementById('dl-linux-deb').href = linuxDeb.browser_download_url;
+
+            let chosen = null;
+            if (detected.id === 'win') chosen = winAsset;
+            else if (detected.id === 'mac') chosen = detected.archHint === 'arm64' ? macArmAsset || macAsset : macIntelAsset || macAsset;
+            else if (detected.id === 'linux') chosen = linuxDeb || linuxAppImage;
+
+            if (chosen) {
+              primaryBtn.href = chosen.browser_download_url;
+              metaEl.textContent = `Dernière version : ${release.tag_name} — ${chosen.name}`;
+            } else {
+              primaryBtn.href = release.html_url || RELEASES_PAGE;
+              metaEl.textContent = `Dernière version : ${release.tag_name}`;
+            }
+          })
+          .catch(() => {
+            metaEl.textContent = 'Windows (.exe), macOS (.dmg) et Linux (.deb / .AppImage) sur GitHub Releases.';
+          });
+      })();
+    </script>
+  </body>
+</html>
