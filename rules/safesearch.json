@@ -1,0 +1,39 @@
+{
+  "defaultSearchUrl": "https://www.google.fr/search?safe=active&q=",
+  "queryParamsRules": [
+    {
+      "hosts": ["www.google.com", "google.com", "www.google.fr", "google.fr"],
+      "pathPrefixes": ["/search"],
+      "params": {
+        "safe": "active"
+      }
+    },
+    {
+      "hosts": ["www.bing.com", "bing.com"],
+      "pathPrefixes": ["/search"],
+      "params": {
+        "adlt": "strict"
+      }
+    },
+    {
+      "hosts": ["duckduckgo.com", "www.duckduckgo.com"],
+      "pathPrefixes": ["/"],
+      "params": {
+        "kp": "1"
+      }
+    },
+    {
+      "hosts": ["search.yahoo.com", "fr.search.yahoo.com"],
+      "pathPrefixes": ["/search"],
+      "params": {
+        "vm": "r"
+      }
+    }
+  ],
+  "youtubeHosts": [
+    "www.youtube.com",
+    "youtube.com",
+    "m.youtube.com",
+    "www.youtube-nocookie.com"
+  ]
+}
