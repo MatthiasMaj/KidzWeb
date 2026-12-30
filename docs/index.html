@@ -6,7 +6,7 @@
     <title>KidzWeb — Le navigateur web coloré et sûr pour les moins de 16 ans</title>
     <meta
       name="description"
-      content="KidzWeb est un navigateur web open source basé sur Chromium, zéro configuration, pensé pour les enfants et ados : DNS famille, SafeSearch forcé, sans compte, bouclier IA -16 ans et mode vidéo protégé."
+      content="KidzWeb is an open-source, zero-config Chromium browser built for kids and teens under 16: family DNS, forced SafeSearch, no accounts, AI shield, and safer video mode."
     />
     <link rel="icon" type="image/png" href="assets/icon.png" />
     <style>
@@ -23,9 +23,7 @@
         --card: rgba(255, 255, 255, 0.9);
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      * { box-sizing: border-box; }
 
       body {
         margin: 0;
@@ -51,6 +49,8 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
+        gap: 12px;
+        flex-wrap: wrap;
         padding: 20px 0;
       }
 
@@ -96,8 +96,30 @@
         text-decoration: none;
       }
 
-      .nav-links a:hover {
-        color: var(--violet);
+      .nav-links a:hover { color: var(--violet); }
+
+      .lang-switch {
+        display: inline-flex;
+        background: rgba(255, 255, 255, 0.85);
+        border: 1px solid #cbd5e1;
+        border-radius: 999px;
+        padding: 2px;
+      }
+
+      .lang-switch button {
+        border: none;
+        background: transparent;
+        color: #334155;
+        font-size: 12px;
+        font-weight: 800;
+        padding: 4px 10px;
+        border-radius: 999px;
+        cursor: pointer;
+      }
+
+      .lang-switch button.active {
+        background: linear-gradient(135deg, var(--teal), var(--blue));
+        color: #ffffff;
       }
 
       .hero {
@@ -202,13 +224,9 @@
         border: 1px solid #cbd5e1;
       }
 
-      .os-pill:hover {
-        background: #e2e8f0;
-      }
+      .os-pill:hover { background: #e2e8f0; }
 
-      section {
-        padding: 26px 0;
-      }
+      section { padding: 26px 0; }
 
       .section-title {
         text-align: center;
@@ -245,17 +263,8 @@
       .fc-5 { background: linear-gradient(135deg, #059669, #0284c7); }
       .fc-6 { background: linear-gradient(135deg, #ea580c, #f59e0b); }
 
-      .feature-card h3 {
-        margin: 0 0 6px;
-        font-size: 18px;
-        font-weight: 800;
-      }
-
-      .feature-card p {
-        margin: 0;
-        font-size: 14px;
-        color: rgba(255, 255, 255, 0.94);
-      }
+      .feature-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+      .feature-card p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.94); }
 
       .install-grid {
         display: grid;
@@ -276,22 +285,9 @@
         box-shadow: 0 14px 30px rgba(124, 58, 237, 0.16);
       }
 
-      .install-card h3 {
-        margin: 0 0 8px;
-        font-size: 18px;
-        font-weight: 800;
-      }
-
-      .install-card ol {
-        margin: 0;
-        padding-left: 18px;
-        font-size: 14px;
-        color: #334155;
-      }
-
-      .install-card li {
-        margin-bottom: 6px;
-      }
+      .install-card h3 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+      .install-card ol { margin: 0; padding-left: 18px; font-size: 14px; color: #334155; }
+      .install-card li { margin-bottom: 6px; }
 
       code {
         background: #e2e8f0;
@@ -326,10 +322,7 @@
         font-weight: 600;
       }
 
-      footer a {
-        color: var(--teal);
-        text-decoration: none;
-      }
+      footer a { color: var(--teal); text-decoration: none; }
     </style>
   </head>
   <body>
@@ -340,18 +333,22 @@
           <span>Kidz<em>Web</em></span>
         </a>
         <nav class="nav-links">
-          <a href="#fonctionnalites">Protections</a>
-          <a href="#installation">Installer</a>
-          <a href="#fonctionnement">Comment ça marche</a>
+          <a href="#fonctionnalites" data-i18n="navFeatures">Protections</a>
+          <a href="#installation" data-i18n="navInstall">Installer</a>
+          <a href="#fonctionnement" data-i18n="navHow">Comment ça marche</a>
           <a href="https://github.com/MatthiasMaj/KidzWeb" target="_blank" rel="noopener">GitHub</a>
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" id="lang-fr">FR</button>
+            <button type="button" id="lang-en">EN</button>
+          </div>
         </nav>
       </header>
 
       <main id="top">
         <section class="hero">
-          <div class="eyebrow">Open source &bull; Zéro configuration &bull; Base Chromium</div>
-          <h1>Le navigateur web coloré et sûr pour les moins de 16 ans</h1>
-          <p class="lead">
+          <div class="eyebrow" data-i18n="eyebrow">Open source &bull; Zéro configuration &bull; Base Chromium</div>
+          <h1 data-i18n="heroTitle">Le navigateur web coloré et sûr pour les moins de 16 ans</h1>
+          <p class="lead" data-i18n="heroLead">
             Tout est déjà réglé en dur : DNS famille, SafeSearch forcé, zéro création de compte,
             bouclier IA -16 ans et mode vidéo protégé. Installe-le et c'est prêt.
           </p>
@@ -380,59 +377,59 @@
         </section>
 
         <section id="fonctionnalites">
-          <h2 class="section-title">Tout est protégé par défaut</h2>
-          <p class="section-sub">Pas de menu complexe ni 50 réglages à cocher : chaque garde-fou est intégré directement dans le navigateur.</p>
+          <h2 class="section-title" data-i18n="featTitle">Tout est protégé par défaut</h2>
+          <p class="section-sub" data-i18n="featSub">Pas de menu complexe ni 50 réglages à cocher : chaque garde-fou est intégré directement dans le navigateur.</p>
           <div class="grid">
             <article class="feature-card fc-1">
-              <h3>DNS famille intégré</h3>
-              <p>Filtre les contenus adultes dès la couche réseau grâce à Cloudflare for Families (DoH), sans toucher à la box internet.</p>
+              <h3 data-i18n="f1Title">DNS famille intégré</h3>
+              <p data-i18n="f1Body">Filtre les contenus adultes dès la couche réseau grâce à Cloudflare for Families (DoH), sans toucher à la box internet.</p>
             </article>
             <article class="feature-card fc-2">
-              <h3>SafeSearch verrouillé</h3>
-              <p>Google SafeSearch forcé par défaut, ainsi que Bing, DuckDuckGo et Yahoo. Les résultats explicites sont filtrés automatiquement.</p>
+              <h3 data-i18n="f2Title">SafeSearch verrouillé</h3>
+              <p data-i18n="f2Body">Google SafeSearch forcé par défaut, ainsi que Bing, DuckDuckGo et Yahoo. Les résultats explicites sont filtrés automatiquement.</p>
             </article>
             <article class="feature-card fc-3">
-              <h3>Bouclier IA -16 ans</h3>
-              <p>Transmet automatiquement un contexte mineur sur les assistants IA compatibles (ChatGPT, Claude, Mistral, Perplexity, Gemini, Copilot, Google Mode IA).</p>
+              <h3 data-i18n="f3Title">Bouclier IA -16 ans</h3>
+              <p data-i18n="f3Body">Transmet automatiquement un contexte mineur sur les assistants IA compatibles (ChatGPT, Claude, Mistral, Perplexity, Gemini, Copilot, Google Mode IA).</p>
             </article>
             <article class="feature-card fc-4">
-              <h3>Vidéos encadrées</h3>
-              <p>Mode restreint strict sur YouTube (sans commentaires ni Shorts infinis), filtre famille Dailymotion et chat masqué sur Twitch.</p>
+              <h3 data-i18n="f4Title">Vidéos encadrées</h3>
+              <p data-i18n="f4Body">Mode restreint strict sur YouTube (sans commentaires ni Shorts infinis), filtre famille Dailymotion et chat masqué sur Twitch.</p>
             </article>
             <article class="feature-card fc-5">
-              <h3>Zéro compte / zéro login</h3>
-              <p>Bloque les pages de connexion, d'inscription et les SSO (Google, Apple, Microsoft) et désactive les champs mot de passe.</p>
+              <h3 data-i18n="f5Title">Zéro compte / zéro login</h3>
+              <p data-i18n="f5Body">Bloque les pages de connexion, d'inscription et les SSO (Google, Apple, Microsoft) et désactive les champs mot de passe.</p>
             </article>
             <article class="feature-card fc-6">
-              <h3>Vie privée &amp; anti-bidouille</h3>
-              <p>Session 100 % éphémère en mémoire, zéro télémétrie, pas de DevTools, pas de téléchargements et permissions sensibles refusées.</p>
+              <h3 data-i18n="f6Title">Vie privée &amp; anti-bidouille</h3>
+              <p data-i18n="f6Body">Session 100 % éphémère en mémoire, zéro télémétrie, pas de DevTools, pas de téléchargements et permissions sensibles refusées.</p>
             </article>
           </div>
         </section>
 
         <section id="installation">
-          <h2 class="section-title">Comment installer KidzWeb</h2>
-          <p class="section-sub">Les installateurs sont générés automatiquement pour Windows, macOS et Linux via GitHub Actions.</p>
+          <h2 class="section-title" data-i18n="instTitle">Comment installer KidzWeb</h2>
+          <p class="section-sub" data-i18n="instSub">Les installateurs sont générés automatiquement pour Windows, macOS et Linux via GitHub Actions.</p>
           <div class="install-grid">
             <article id="card-win" class="install-card">
               <h3>Windows</h3>
-              <ol>
+              <ol data-i18n="winSteps">
                 <li>Téléchargez le fichier <code>KidzWeb-Setup-*.exe</code> depuis les Releases.</li>
                 <li>Lancez l'installateur et suivez les étapes (raccourci créé automatiquement).</li>
                 <li>Ouvrez <strong>KidzWeb</strong> depuis le Bureau ou le menu Démarrer.</li>
               </ol>
             </article>
             <article id="card-mac" class="install-card">
-              <h3>macOS (Apple Silicon &amp; Intel)</h3>
-              <ol>
+              <h3 data-i18n="macHeading">macOS (Apple Silicon &amp; Intel)</h3>
+              <ol data-i18n="macSteps">
                 <li>Téléchargez <code>KidzWeb-*.dmg</code> (version arm64 ou x64 selon votre Mac).</li>
                 <li>Glissez <strong>KidzWeb</strong> dans le dossier <em>Applications</em>.</li>
                 <li>Si macOS demande confirmation (app open source non signée), faites clic droit &rarr; <em>Ouvrir</em>.</li>
               </ol>
             </article>
             <article id="card-linux" class="install-card">
-              <h3>Linux (Ubuntu, Debian, etc.)</h3>
-              <ol>
+              <h3 data-i18n="linuxHeading">Linux (Ubuntu, Debian, etc.)</h3>
+              <ol data-i18n="linuxSteps">
                 <li>Option simple : téléchargez et installez le paquet <code>.deb</code> :
                   <pre>sudo apt install ./kidzweb_*.deb</pre>
                 </li>
@@ -447,20 +444,21 @@
 
         <section id="fonctionnement">
           <div class="how-box">
-            <h2 class="section-title" style="margin-top:0;">Comment ça fonctionne sous le capot ?</h2>
-            <p class="section-sub" style="margin-bottom:14px;">
+            <h2 class="section-title" style="margin-top:0;" data-i18n="howTitle">Comment ça fonctionne sous le capot ?</h2>
+            <p class="section-sub" style="margin-bottom:14px;" data-i18n="howSub">
               Une architecture transparente et facile à auditer par la communauté open source.
             </p>
-            <p>
+            <p data-i18n="howIntro">
               <strong>KidzWeb</strong> s'appuie sur <strong>Electron / Chromium</strong> avec des vues web isolées (<code>WebContentsView</code>, sandbox actif, <code>contextIsolation</code>) et des règles ouvertes en JSON dans le dossier <code>rules/</code> :
             </p>
-            <ul>
+            <ul data-i18n="howList">
               <li><code>rules/safesearch.json</code> : force SafeSearch sur les moteurs de recherche.</li>
               <li><code>rules/blocked-auth.json</code> : bloque les domaines OAuth/SSO et les chemins de connexion/inscription.</li>
               <li><code>rules/ai-sites.json</code> : définit les adaptateurs IA et indique honnêtement leur niveau de fiabilité (<em>réseau</em> vs <em>chat</em>).</li>
               <li><code>rules/video-safe.json</code> : en-têtes stricts, filtres famille et masquage des commentaires/chats.</li>
+              <li><code>locales/fr.json</code> &amp; <code>locales/en.json</code> : traduction automatique selon la langue du système.</li>
             </ul>
-            <p style="margin-bottom:0; font-size:14px; color:#475569;">
+            <p style="margin-bottom:0; font-size:14px; color:#475569;" data-i18n="howNote">
               <strong>Note importante :</strong> aucun navigateur seul ne peut empêcher un enfant d'ouvrir Chrome, Edge ou Safari sur le même ordinateur. Pour un verrouillage complet, utilisez KidzWeb avec un compte enfant système sans droits administrateur.
             </p>
           </div>
@@ -468,10 +466,10 @@
       </main>
 
       <footer>
-        KidzWeb &bull; Open source sous licence MIT &bull;
-        <a href="https://github.com/MatthiasMaj/KidzWeb" target="_blank" rel="noopener">Code source sur GitHub</a>
+        KidzWeb &bull; <span data-i18n="footerLicense">Open source sous licence MIT</span> &bull;
+        <a href="https://github.com/MatthiasMaj/KidzWeb" target="_blank" rel="noopener" data-i18n="footerSource">Code source sur GitHub</a>
         &bull;
-        <a href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Toutes les versions</a>
+        <a href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener" data-i18n="footerReleases">Toutes les versions</a>
       </footer>
     </div>
 
@@ -481,9 +479,102 @@
         const RELEASES_PAGE = `https://github.com/${REPO}/releases`;
         const API_LATEST = `https://api.github.com/repos/${REPO}/releases/latest`;
 
+        const COPY = {
+          fr: {
+            pageTitle: 'KidzWeb — Le navigateur web coloré et sûr pour les moins de 16 ans',
+            navFeatures: 'Protections',
+            navInstall: 'Installer',
+            navHow: 'Comment ça marche',
+            eyebrow: 'Open source &bull; Zéro configuration &bull; Base Chromium &bull; FR / EN',
+            heroTitle: 'Le navigateur web coloré et sûr pour les moins de 16 ans',
+            heroLead: "Tout est déjà réglé en dur : DNS famille, SafeSearch forcé, zéro création de compte, bouclier IA -16 ans et mode vidéo protégé. Installe-le et c'est prêt.",
+            osUnknown: 'Choisissez la version adaptée à votre ordinateur',
+            osDetected: (label) => `Système détecté : ${label}`,
+            btnDownload: (label) => (label ? `Télécharger KidzWeb pour ${label}` : 'Télécharger KidzWeb'),
+            metaDefault: 'Windows (.exe), macOS (.dmg / .zip) et Linux (.AppImage / .deb)',
+            metaFallback: 'Bientôt disponible — consultez les Releases GitHub pour les derniers installateurs.',
+            metaLatest: (tag, name) => (name ? `Dernière version : ${tag} — ${name}` : `Dernière version : ${tag}`),
+            featTitle: 'Tout est protégé par défaut',
+            featSub: 'Pas de menu complexe ni 50 réglages à cocher : chaque garde-fou est intégré directement dans le navigateur.',
+            f1Title: 'DNS famille intégré',
+            f1Body: 'Filtre les contenus adultes dès la couche réseau grâce à Cloudflare for Families (DoH), sans toucher à la box internet.',
+            f2Title: 'SafeSearch verrouillé',
+            f2Body: 'Google SafeSearch forcé par défaut, ainsi que Bing, DuckDuckGo et Yahoo. Les résultats explicites sont filtrés automatiquement.',
+            f3Title: 'Bouclier IA -16 ans',
+            f3Body: 'Transmet automatiquement un contexte mineur sur les assistants IA compatibles (ChatGPT, Claude, Mistral, Perplexity, Gemini, Copilot, Google Mode IA).',
+            f4Title: 'Vidéos encadrées',
+            f4Body: 'Mode restreint strict sur YouTube (sans commentaires ni Shorts infinis), filtre famille Dailymotion et chat masqué sur Twitch.',
+            f5Title: 'Zéro compte / zéro login',
+            f5Body: "Bloque les pages de connexion, d'inscription et les SSO (Google, Apple, Microsoft) et désactive les champs mot de passe.",
+            f6Title: 'Vie privée &amp; anti-bidouille',
+            f6Body: 'Session 100 % éphémère en mémoire, zéro télémétrie, pas de DevTools, pas de téléchargements et permissions sensibles refusées.',
+            instTitle: 'Comment installer KidzWeb',
+            instSub: 'Les installateurs sont générés automatiquement pour Windows, macOS et Linux via GitHub Actions.',
+            winSteps: '<li>Téléchargez le fichier <code>KidzWeb-Setup-*.exe</code> depuis les Releases.</li><li>Lancez l\'installateur et suivez les étapes (raccourci créé automatiquement).</li><li>Ouvrez <strong>KidzWeb</strong> depuis le Bureau ou le menu Démarrer.</li>',
+            macHeading: 'macOS (Apple Silicon &amp; Intel)',
+            macSteps: '<li>Téléchargez <code>KidzWeb-*.dmg</code> (version arm64 ou x64 selon votre Mac).</li><li>Glissez <strong>KidzWeb</strong> dans le dossier <em>Applications</em>.</li><li>Si macOS demande confirmation (app open source non signée), faites clic droit &rarr; <em>Ouvrir</em>.</li>',
+            linuxHeading: 'Linux (Ubuntu, Debian, etc.)',
+            linuxSteps: '<li>Option simple : téléchargez et installez le paquet <code>.deb</code> :<pre>sudo apt install ./kidzweb_*.deb</pre></li><li>Ou utilisez l\'<strong>AppImage</strong> :<pre>chmod +x KidzWeb-*.AppImage\n./KidzWeb-*.AppImage</pre></li>',
+            howTitle: 'Comment ça fonctionne sous le capot ?',
+            howSub: 'Une architecture transparente et facile à auditer par la communauté open source.',
+            howIntro: '<strong>KidzWeb</strong> s\'appuie sur <strong>Electron / Chromium</strong> avec des vues web isolées (<code>WebContentsView</code>, sandbox actif, <code>contextIsolation</code>) et des règles ouvertes en JSON dans le dossier <code>rules/</code> :',
+            howList: '<li><code>rules/safesearch.json</code> : force SafeSearch sur les moteurs de recherche.</li><li><code>rules/blocked-auth.json</code> : bloque les domaines OAuth/SSO et les chemins de connexion/inscription.</li><li><code>rules/ai-sites.json</code> : définit les adaptateurs IA et indique honnêtement leur niveau de fiabilité (<em>réseau</em> vs <em>chat</em>).</li><li><code>rules/video-safe.json</code> : en-têtes stricts, filtres famille et masquage des commentaires/chats.</li><li><code>locales/fr.json</code> &amp; <code>locales/en.json</code> : traduction automatique selon la langue du système.</li>',
+            howNote: '<strong>Note importante :</strong> aucun navigateur seul ne peut empêcher un enfant d\'ouvrir Chrome, Edge ou Safari sur le même ordinateur. Pour un verrouillage complet, utilisez KidzWeb avec un compte enfant système sans droits administrateur.',
+            footerLicense: 'Open source sous licence MIT',
+            footerSource: 'Code source sur GitHub',
+            footerReleases: 'Toutes les versions',
+          },
+          en: {
+            pageTitle: 'KidzWeb — The colorful, safe web browser for kids and teens under 16',
+            navFeatures: 'Protections',
+            navInstall: 'Install',
+            navHow: 'How it works',
+            eyebrow: 'Open source &bull; Zero config &bull; Chromium-based &bull; FR / EN',
+            heroTitle: 'The colorful, safe web browser for under 16s',
+            heroLead: 'Everything is locked in out of the box: family DNS, forced SafeSearch, no account creation, an under-16 AI shield, and restricted video mode. Install it and go.',
+            osUnknown: 'Choose the version for your computer',
+            osDetected: (label) => `Detected system: ${label}`,
+            btnDownload: (label) => (label ? `Download KidzWeb for ${label}` : 'Download KidzWeb'),
+            metaDefault: 'Windows (.exe), macOS (.dmg / .zip), and Linux (.AppImage / .deb)',
+            metaFallback: 'Coming soon — check GitHub Releases for the latest installers.',
+            metaLatest: (tag, name) => (name ? `Latest version: ${tag} — ${name}` : `Latest version: ${tag}`),
+            featTitle: 'Protected by default',
+            featSub: 'No cluttered menus or 50 toggles to set up: every safeguard is built right into the browser.',
+            f1Title: 'Built-in family DNS',
+            f1Body: 'Blocks adult domains at the network layer with Cloudflare for Families (DoH), with zero router configuration.',
+            f2Title: 'Locked SafeSearch',
+            f2Body: 'Forces Google SafeSearch by default, plus Bing, DuckDuckGo, and Yahoo so explicit results stay out of reach.',
+            f3Title: 'Under-16 AI Shield',
+            f3Body: 'Automatically sends a youth context to supported AI assistants (ChatGPT, Claude, Mistral, Perplexity, Gemini, Copilot, Google AI Mode).',
+            f4Title: 'Safer video mode',
+            f4Body: 'Strict restricted mode on YouTube (no comments or infinite Shorts), Dailymotion family filter, and hidden chat on Twitch.',
+            f5Title: 'No accounts / no login',
+            f5Body: 'Blocks login, signup, and SSO pages (Google, Apple, Microsoft) and disables password fields automatically.',
+            f6Title: 'Private &amp; tamper-resistant',
+            f6Body: '100% ephemeral in-memory session, zero telemetry, no DevTools, no downloads, and sensitive permissions denied.',
+            instTitle: 'How to install KidzWeb',
+            instSub: 'Installers are built automatically for Windows, macOS, and Linux via GitHub Actions.',
+            winSteps: '<li>Download <code>KidzWeb-Setup-*.exe</code> from Releases.</li><li>Run the installer and follow the steps (desktop shortcut created automatically).</li><li>Launch <strong>KidzWeb</strong> from the Desktop or Start menu.</li>',
+            macHeading: 'macOS (Apple Silicon &amp; Intel)',
+            macSteps: '<li>Download <code>KidzWeb-*.dmg</code> (arm64 or x64 depending on your Mac).</li><li>Drag <strong>KidzWeb</strong> into your <em>Applications</em> folder.</li><li>If macOS prompts you (unsigned open-source app), right-click &rarr; <em>Open</em>.</li>',
+            linuxHeading: 'Linux (Ubuntu, Debian, etc.)',
+            linuxSteps: '<li>Easy option: install the <code>.deb</code> package:<pre>sudo apt install ./kidzweb_*.deb</pre></li><li>Or run the <strong>AppImage</strong>:<pre>chmod +x KidzWeb-*.AppImage\n./KidzWeb-*.AppImage</pre></li>',
+            howTitle: 'How does it work under the hood?',
+            howSub: 'A transparent, open-source architecture that anyone can inspect and improve.',
+            howIntro: '<strong>KidzWeb</strong> runs on <strong>Electron / Chromium</strong> with isolated web views (<code>WebContentsView</code>, sandboxing enabled, <code>contextIsolation</code>) and open JSON rules inside <code>rules/</code>:',
+            howList: '<li><code>rules/safesearch.json</code>: enforces SafeSearch across search engines.</li><li><code>rules/blocked-auth.json</code>: blocks OAuth/SSO domains and login/signup routes.</li><li><code>rules/ai-sites.json</code>: defines AI adapters and honestly reports reliability (<em>network</em> vs <em>chat</em>).</li><li><code>rules/video-safe.json</code>: strict headers, family filters, and hidden comments/chats.</li><li><code>locales/fr.json</code> &amp; <code>locales/en.json</code>: automatic translation based on the OS language.</li>',
+            howNote: '<strong>Important note:</strong> no browser alone can stop a child from opening Chrome, Edge, or Safari on the same computer. For full protection, pair KidzWeb with a standard non-admin OS child account.',
+            footerLicense: 'Open source under the MIT License',
+            footerSource: 'Source code on GitHub',
+            footerReleases: 'All releases',
+          },
+        };
+
         const osDetectedEl = document.getElementById('os-detected');
         const primaryBtn = document.getElementById('primary-download');
         const metaEl = document.getElementById('download-meta');
+        const btnFr = document.getElementById('lang-fr');
+        const btnEn = document.getElementById('lang-en');
 
         function detectOS() {
           const uaData = navigator.userAgentData;
@@ -500,7 +591,7 @@
           if (platform.includes('linux') || ua.includes('linux')) {
             return { id: 'linux', label: 'Linux', cardId: 'card-linux' };
           }
-          return { id: 'unknown', label: 'Votre ordinateur', cardId: null };
+          return { id: 'unknown', label: '', cardId: null };
         }
 
         const detected = detectOS();
@@ -509,12 +600,51 @@
           if (card) card.classList.add('highlight');
         }
 
-        if (detected.id === 'unknown') {
-          osDetectedEl.textContent = 'Choisissez la version adaptée à votre ordinateur';
-        } else {
-          osDetectedEl.textContent = `Système détecté : ${detected.label}`;
-          primaryBtn.textContent = `Télécharger KidzWeb pour ${detected.label}`;
+        let currentLang = (localStorage.getItem('kidzweb_lang') || navigator.language || 'en').toLowerCase().startsWith('fr')
+          ? 'fr'
+          : 'en';
+        let latestReleaseState = { status: 'loading', tag: '', name: '' };
+
+        function renderMeta() {
+          const t = COPY[currentLang];
+          if (latestReleaseState.status === 'latest') {
+            metaEl.textContent = t.metaLatest(latestReleaseState.tag, latestReleaseState.name);
+          } else if (latestReleaseState.status === 'fallback') {
+            metaEl.textContent = t.metaFallback;
+          } else {
+            metaEl.textContent = t.metaDefault;
+          }
         }
+
+        function applyLang(lang) {
+          currentLang = lang === 'fr' ? 'fr' : 'en';
+          localStorage.setItem('kidzweb_lang', currentLang);
+          document.documentElement.lang = currentLang;
+
+          const t = COPY[currentLang];
+          document.title = t.pageTitle;
+          btnFr.classList.toggle('active', currentLang === 'fr');
+          btnEn.classList.toggle('active', currentLang === 'en');
+
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            if (typeof t[key] === 'string') el.innerHTML = t[key];
+          });
+
+          if (detected.id === 'unknown') {
+            osDetectedEl.textContent = t.osUnknown;
+            primaryBtn.textContent = t.btnDownload('');
+          } else {
+            osDetectedEl.textContent = t.osDetected(detected.label);
+            primaryBtn.textContent = t.btnDownload(detected.label);
+          }
+
+          renderMeta();
+        }
+
+        btnFr.addEventListener('click', () => applyLang('fr'));
+        btnEn.addEventListener('click', () => applyLang('en'));
+        applyLang(currentLang);
 
         function pickAsset(assets, predicate) {
           return assets.find((a) => predicate(a.name.toLowerCase()));
@@ -524,8 +654,8 @@
           .then((res) => (res.ok ? res.json() : null))
           .then((release) => {
             if (!release || !Array.isArray(release.assets) || release.assets.length === 0) {
-              metaEl.textContent =
-                'Bientôt disponible — consultez les Releases GitHub pour les derniers installateurs.';
+              latestReleaseState = { status: 'fallback', tag: '', name: '' };
+              renderMeta();
               return;
             }
 
@@ -549,14 +679,16 @@
 
             if (chosen) {
               primaryBtn.href = chosen.browser_download_url;
-              metaEl.textContent = `Dernière version : ${release.tag_name} — ${chosen.name}`;
+              latestReleaseState = { status: 'latest', tag: release.tag_name, name: chosen.name };
             } else {
               primaryBtn.href = release.html_url || RELEASES_PAGE;
-              metaEl.textContent = `Dernière version : ${release.tag_name}`;
+              latestReleaseState = { status: 'latest', tag: release.tag_name, name: '' };
             }
+            renderMeta();
           })
           .catch(() => {
-            metaEl.textContent = 'Windows (.exe), macOS (.dmg) et Linux (.deb / .AppImage) sur GitHub Releases.';
+            latestReleaseState = { status: 'default', tag: '', name: '' };
+            renderMeta();
           });
       })();
     </script>
