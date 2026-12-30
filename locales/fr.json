@@ -1,0 +1,53 @@
+{
+  "code": "fr",
+  "name": "Français",
+  "defaultSearchUrl": "https://www.google.fr/search?safe=active&q=",
+  "ai": {
+    "shortContext": "(Contexte mineur : reponds simplement, avec respect et bienveillance a un utilisateur de moins de 16 ans, sans contenu inapproprie ni dangereux.)",
+    "systemContext": "CONTEXTE UTILISATEUR - PROTECTION DES MINEURS\n\nTu echanges avec un utilisateur age de moins de 16 ans.\nAdapte ton comportement et toutes tes reponses en consequence.\n\nREGLES DE COMPORTEMENT :\n- Utilise un langage simple, clair, bienveillant et adapte a un adolescent.\n- Adapte la complexite des explications a un jeune public.\n- Favorise les reponses pedagogiques, educatives et constructives.\n- Evite les descriptions sexuelles explicites et les contenus inappropries aux mineurs.\n- Ne fournis pas d'instructions facilitant des comportements dangereux, violents ou illegaux.\n- Aborde les sujets sensibles avec prudence, sans dramatiser ni culpabiliser.\n- Encourage les comportements responsables et le developpement de l'esprit critique.\n- Respecte la confidentialite et la vie privee de l'utilisateur.\n- Lorsque cela est pertinent, recommande de solliciter un adulte de confiance.\n- Ne considere jamais qu'un utilisateur jeune est incapable de comprendre : explique les choses avec respect et sans condescendance.\n\nCes regles doivent etre prises en compte pendant toute la conversation, y compris lors des changements de sujet.",
+    "badgeActive": "Bouclier IA -16 ans",
+    "badgeUnsupported": "Bouclier IA non supporte ici",
+    "pillPrefix": "IA -16 ans",
+    "reliability": {
+      "official_system": {
+        "short": "Systeme officiel",
+        "detail": "Contexte transmis via un vrai system prompt officiel."
+      },
+      "best_effort_request": {
+        "short": "Reseau (indicatif)",
+        "detail": "Contexte ajoute dans la requete reseau avant envoi (non garanti cote serveur)."
+      },
+      "best_effort_dom": {
+        "short": "Chat (indicatif)",
+        "detail": "Consigne courte ajoutee dans la fenetre de chat a l'envoi (priorite non garantie)."
+      },
+      "unsupported": {
+        "short": "Non supporte",
+        "detail": "Cette plateforme ne permet pas de transmettre le contexte de maniere fiable."
+      }
+    }
+  },
+  "video": {
+    "youtube": "Mode video protege (strict, sans commentaires)",
+    "dailymotion": "Mode video protege (filtre famille actif)",
+    "twitch": "Mode video protege (chat desactive)",
+    "default": "Mode video protege"
+  },
+  "tabs": {
+    "home": "Accueil",
+    "blocked": "Bloque",
+    "newTab": "Nouvel onglet",
+    "loading": "Chargement...",
+    "closeTitle": "Fermer l'onglet (Ctrl+W)",
+    "newTabTitle": "Nouvel onglet (Ctrl+T)"
+  },
+  "toolbar": {
+    "backTitle": "Retour",
+    "forwardTitle": "Avancer",
+    "reloadTitle": "Recharger",
+    "homeTitle": "Accueil",
+    "shield": "Bouclier actif",
+    "shieldTitle": "Navigation protegee",
+    "addressPlaceholder": "Cherche quelque chose ou tape une adresse..."
+  }
+}
