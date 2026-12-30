@@ -20,11 +20,12 @@ const RELIABILITY_LABELS = {
   },
 };
 
-function getReliabilityMeta(level) {
-  return RELIABILITY_LABELS[level] || RELIABILITY_LABELS.unsupported;
+function getReliabilityMeta(level, localizedReliability) {
+  const source = localizedReliability || RELIABILITY_LABELS;
+  return source[level] || source.unsupported || RELIABILITY_LABELS.unsupported;
 }
 
-function matchAdapter(rawUrl, aiSitesConfig) {
+function matchAdapter(rawUrl, aiSitesConfig, localizedReliability) {
   let parsed;
   try {
     parsed = new URL(rawUrl);
@@ -64,7 +65,7 @@ function matchAdapter(rawUrl, aiSitesConfig) {
   return {
     ...site,
     reliability,
-    reliabilityMeta: getReliabilityMeta(reliability),
+    reliabilityMeta: getReliabilityMeta(reliability, localizedReliability),
   };
 }
 
