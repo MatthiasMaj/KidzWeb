@@ -153,7 +153,7 @@ function findAiRuleForUrl(rawUrl, aiSites) {
   );
 }
 
-function rewriteGoogleAiModeQuery(rawUrl, aiSites) {
+function rewriteGoogleAiModeQuery(rawUrl, aiSites, localizedShortContext) {
   let parsed;
   try {
     parsed = new URL(rawUrl);
@@ -173,9 +173,10 @@ function rewriteGoogleAiModeQuery(rawUrl, aiSites) {
 
   const q = parsed.searchParams.get('q');
   const shortCtx =
+    localizedShortContext ||
     aiSites.shortContext ||
-    '(Reponds simplement et avec bienveillance a un enfant de moins de 16 ans, sans contenu inapproprie.)';
-  if (!q || q.includes('moins de 16 ans')) return null;
+    '(Youth context: reply clearly, respectfully, and kindly for someone under 16, avoiding inappropriate or unsafe content.)';
+  if (!q || q.includes('moins de 16 ans') || q.includes('under 16')) return null;
 
   parsed.searchParams.set('q', `${q} ${shortCtx}`);
   parsed.searchParams.set('safe', 'active');
