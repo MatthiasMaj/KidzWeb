@@ -1,10 +1,14 @@
 {
   "name": "kidzweb",
   "productName": "KidzWeb",
-  "version": "0.1.1",
-  "description": "Navigateur web open source sécurisé pour les enfants et ados (-16 ans), zéro configuration.",
+  "version": "0.1.2",
+  "description": "Open-source, zero-config kid-safe web browser based on Chromium (family DNS, SafeSearch, no accounts, AI shield).",
   "main": "src/main.js",
   "license": "MIT",
+  "author": {
+    "name": "KidzWeb",
+    "url": "https://matthiasmaj.github.io/KidzWeb/"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/MatthiasMaj/KidzWeb.git"
@@ -45,25 +49,41 @@
       ],
       "icon": "assets/icon.png",
       "category": "Network;WebBrowser;",
-      "maintainer": "MatthiasMaj <https://github.com/MatthiasMaj/KidzWeb>"
+      "synopsis": "Kid-safe open-source web browser (zero config)",
+      "description": "KidzWeb is an open-source Chromium-based browser built for kids and teens under 16: family DNS, forced SafeSearch, no account creation, under-16 AI shield, and safer video mode.",
+      "maintainer": "KidzWeb <https://github.com/MatthiasMaj/KidzWeb>",
+      "vendor": "KidzWeb",
+      "desktop": {
+        "entry": {
+          "Name": "KidzWeb",
+          "Comment": "Open-source kid-safe web browser (under 16)",
+          "StartupWMClass": "KidzWeb"
+        }
+      }
     },
     "deb": {
-      "afterInstall": "build/linux/after-install.sh"
+      "afterInstall": "build/linux/after-install.sh",
+      "packageCategory": "net",
+      "priority": "optional"
     },
     "win": {
       "target": [
         "nsis"
       ],
-      "icon": "assets/icon.png"
+      "icon": "assets/icon.png",
+      "publisherName": "KidzWeb"
     },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
       "createStartMenuShortcut": true,
+      "shortcutName": "KidzWeb",
+      "uninstallDisplayName": "KidzWeb",
       "runAfterFinish": true,
       "allowElevation": true,
-      "deleteAppDataOnUninstall": false
+      "deleteAppDataOnUninstall": false,
+      "artifactName": "KidzWeb-Setup-${version}.${ext}"
     },
     "mac": {
       "target": [
@@ -72,6 +92,25 @@
       ],
       "icon": "assets/icon.png",
       "category": "public.app-category.education"
+    },
+    "dmg": {
+      "title": "KidzWeb ${version}",
+      "window": {
+        "width": 540,
+        "height": 380
+      },
+      "contents": [
+        {
+          "x": 140,
+          "y": 190
+        },
+        {
+          "x": 400,
+          "y": 190,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
     }
   },
   "devDependencies": {
