@@ -1,7 +1,7 @@
 {
   "name": "kidzweb",
   "productName": "KidzWeb",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Navigateur web open source sécurisé pour les enfants et ados (-16 ans), zéro configuration.",
   "main": "src/main.js",
   "license": "MIT",
@@ -59,7 +59,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "allowElevation": true,
+      "deleteAppDataOnUninstall": false
     },
     "mac": {
       "target": [
