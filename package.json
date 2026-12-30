@@ -47,6 +47,9 @@
       "category": "Network;WebBrowser;",
       "maintainer": "MatthiasMaj <https://github.com/MatthiasMaj/KidzWeb>"
     },
+    "deb": {
+      "afterInstall": "build/linux/after-install.sh"
+    },
     "win": {
       "target": [
         "nsis"
