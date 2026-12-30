@@ -21,6 +21,7 @@ const {
   applyVideoRequestHeaders,
   applyVideoSafeToWebContents,
 } = require('./video-safe');
+const { loadLocale } = require('./i18n');
 
 const TAB_BAR_HEIGHT = 36;
 const NAV_BAR_HEIGHT = 56;
@@ -36,17 +37,26 @@ const BLOCKED_BASE_URL = pathToFileURL(
 const FAMILY_DOH_SERVER = 'https://family.cloudflare-dns.com/dns-query';
 
 const rules = loadRules();
-const aiInjector = new AIBehaviorInjector(rules.aiSites);
+let locale = loadLocale('en');
+const aiInjector = new AIBehaviorInjector(rules.aiSites, locale);
 
 let mainWindow = null;
 let guestSession = null;
 let nextTabId = 1;
 let activeTabId = null;
+let boundsTimers = [];
 const tabs = [];
+
+function buildHomeUrl() {
+  const url = new URL(HOME_URL);
+  url.searchParams.set('lang', locale.code);
+  return url.toString();
+}
 
 function buildBlockedUrl(reason, domain) {
   const url = new URL(BLOCKED_BASE_URL);
   url.searchParams.set('reason', reason || 'auth');
+  url.searchParams.set('lang', locale.code);
   if (domain) url.searchParams.set('domain', domain);
   return url.toString();
 }
@@ -57,7 +67,7 @@ function isInternalUrl(rawUrl) {
 
 function normalizeUserInput(input) {
   const trimmed = (input || '').trim();
-  if (!trimmed) return HOME_URL;
+  if (!trimmed) return buildHomeUrl();
 
   if (/^https?:\/\//i.test(trimmed)) {
     return trimmed;
@@ -67,7 +77,8 @@ function normalizeUserInput(input) {
     return 'https://' + trimmed;
   }
 
-  return rules.safeSearch.defaultSearchUrl + encodeURIComponent(trimmed);
+  const searchBase = locale.defaultSearchUrl || rules.safeSearch.defaultSearchUrl;
+  return searchBase + encodeURIComponent(trimmed);
 }
 
 function getTabById(tabId) {
@@ -93,7 +104,7 @@ function lockDownShortcuts(webContents) {
     // Raccourcis d'onglets autorises
     if (input.type === 'keyDown' && ctrlOrMeta && !input.shift && key === 't') {
       event.preventDefault();
-      createTab(HOME_URL);
+      createTab(buildHomeUrl());
       return;
     }
     if (input.type === 'keyDown' && ctrlOrMeta && !input.shift && key === 'w') {
@@ -115,12 +126,12 @@ function lockDownShortcuts(webContents) {
 }
 
 function updateBoundsForTab(tab) {
-  if (!mainWindow || !tab || tab.view.webContents.isDestroyed()) return;
-  const [width, height] = mainWindow.getContentSize();
+  if (!mainWindow || mainWindow.isDestroyed() || !tab || tab.view.webContents.isDestroyed()) return;
+  const { width, height } = mainWindow.getContentBounds();
   tab.view.setBounds({
     x: 0,
     y: TOP_CHROME_HEIGHT,
-    width,
+    width: Math.max(0, width),
     height: Math.max(0, height - TOP_CHROME_HEIGHT),
   });
 }
@@ -131,18 +142,29 @@ function updateAllTabBounds() {
   }
 }
 
+// Sur Linux (X11/Wayland), getContentBounds() peut retourner l'ancienne taille
+// juste au moment de maximize / enter-full-screen : on recalcule en differe aussi.
+function scheduleUpdateAllTabBounds() {
+  for (const timer of boundsTimers) clearTimeout(timer);
+  boundsTimers = [];
+  updateAllTabBounds();
+  boundsTimers.push(setTimeout(updateAllTabBounds, 60));
+  boundsTimers.push(setTimeout(updateAllTabBounds, 200));
+  boundsTimers.push(setTimeout(updateAllTabBounds, 400));
+}
+
 function getTabDisplayTitle(tab) {
   const wc = tab.view.webContents;
-  if (wc.isDestroyed()) return 'Onglet';
+  if (wc.isDestroyed()) return locale.tabs.newTab;
   const currentUrl = wc.getURL();
-  if (!currentUrl || currentUrl.startsWith(HOME_URL)) return 'Accueil';
-  if (currentUrl.startsWith(BLOCKED_BASE_URL)) return 'Bloque';
+  if (!currentUrl || currentUrl.startsWith(HOME_URL)) return locale.tabs.home;
+  if (currentUrl.startsWith(BLOCKED_BASE_URL)) return locale.tabs.blocked;
   const title = (wc.getTitle() || '').trim();
   if (title) return title;
   try {
     return new URL(currentUrl).hostname;
   } catch {
-    return 'Nouvel onglet';
+    return locale.tabs.newTab;
   }
 }
 
@@ -208,7 +230,11 @@ function navigateTab(tab, targetUrl) {
     }
   }
 
-  const googleAiUrl = rewriteGoogleAiModeQuery(targetUrl, rules.aiSites);
+  const googleAiUrl = rewriteGoogleAiModeQuery(
+    targetUrl,
+    rules.aiSites,
+    locale.ai.shortContext
+  );
   if (googleAiUrl) {
     console.log('[KidSafe AI] Contexte -16 ans ajoute a Google Mode IA (navigation)');
     tab.view.webContents.loadURL(googleAiUrl);
@@ -293,17 +319,17 @@ function createTab(initialUrl = HOME_URL, switchTo = true) {
   wc.on('did-navigate', (_event, url) => {
     refreshIfActive();
     aiInjector.applyToWebContents(wc, url);
-    applyVideoSafeToWebContents(wc, url, rules.videoSafe);
+    applyVideoSafeToWebContents(wc, url, rules.videoSafe, locale.video);
   });
   wc.on('did-navigate-in-page', (_event, url) => {
     refreshIfActive();
     aiInjector.applyToWebContents(wc, url);
-    applyVideoSafeToWebContents(wc, url, rules.videoSafe);
+    applyVideoSafeToWebContents(wc, url, rules.videoSafe, locale.video);
   });
   wc.on('dom-ready', () => {
     const currentUrl = wc.getURL();
     aiInjector.applyToWebContents(wc, currentUrl);
-    applyVideoSafeToWebContents(wc, currentUrl, rules.videoSafe);
+    applyVideoSafeToWebContents(wc, currentUrl, rules.videoSafe, locale.video);
   });
 
   wc.on('context-menu', (event) => {
@@ -317,7 +343,7 @@ function createTab(initialUrl = HOME_URL, switchTo = true) {
     }
   });
 
-  navigateTab(tab, initialUrl || HOME_URL);
+  navigateTab(tab, initialUrl || buildHomeUrl());
 
   if (switchTo || activeTabId === null) {
     selectTab(tab.id);
@@ -334,7 +360,7 @@ function closeTab(tabId) {
 
   // Garde toujours au moins un onglet ouvert
   if (tabs.length === 1) {
-    tabs[0].view.webContents.loadURL(HOME_URL);
+    tabs[0].view.webContents.loadURL(buildHomeUrl());
     sendTabsState();
     sendNavState();
     return;
@@ -431,7 +457,11 @@ function configureGuestSession() {
         }
       }
 
-      const googleAiUrl = rewriteGoogleAiModeQuery(url, rules.aiSites);
+      const googleAiUrl = rewriteGoogleAiModeQuery(
+        url,
+        rules.aiSites,
+        locale.ai.shortContext
+      );
       if (googleAiUrl && googleAiUrl !== url) {
         console.log('[KidSafe AI] Contexte -16 ans ajoute a Google Mode IA (requete initiale)');
         callback({ redirectURL: googleAiUrl });
@@ -480,17 +510,21 @@ function createWindow() {
   });
 
   lockDownShortcuts(mainWindow.webContents);
-  mainWindow.on('resize', updateAllTabBounds);
-  mainWindow.on('maximize', () => setImmediate(updateAllTabBounds));
-  mainWindow.on('unmaximize', () => setImmediate(updateAllTabBounds));
+  mainWindow.on('resize', scheduleUpdateAllTabBounds);
+  mainWindow.on('maximize', scheduleUpdateAllTabBounds);
+  mainWindow.on('unmaximize', scheduleUpdateAllTabBounds);
+  mainWindow.on('enter-full-screen', scheduleUpdateAllTabBounds);
+  mainWindow.on('leave-full-screen', scheduleUpdateAllTabBounds);
+  mainWindow.on('show', scheduleUpdateAllTabBounds);
 
   mainWindow.loadFile(path.join(__dirname, 'ui', 'index.html'));
   mainWindow.webContents.once('did-finish-load', () => {
-    createTab(HOME_URL, true);
+    createTab(buildHomeUrl(), true);
   });
 }
 
 // IPC minimal pour les onglets et la barre de navigation
+ipcMain.handle('ui:get-i18n', () => locale);
 ipcMain.on('ui:navigate', (_event, input) => {
   const tab = getActiveTab();
   if (tab) navigateTab(tab, normalizeUserInput(input));
@@ -513,10 +547,10 @@ ipcMain.on('ui:reload', () => {
 });
 ipcMain.on('ui:go-home', () => {
   const tab = getActiveTab();
-  if (tab) tab.view.webContents.loadURL(HOME_URL);
+  if (tab) tab.view.webContents.loadURL(buildHomeUrl());
 });
 ipcMain.on('ui:new-tab', (_event, url) => {
-  createTab(url || HOME_URL, true);
+  createTab(url || buildHomeUrl(), true);
 });
 ipcMain.on('ui:select-tab', (_event, tabId) => {
   selectTab(Number(tabId));
@@ -526,6 +560,11 @@ ipcMain.on('ui:close-tab', (_event, tabId) => {
 });
 
 app.whenReady().then(() => {
+  // Detecte automatiquement la langue du systeme (FR / EN)
+  locale = loadLocale(app.getLocale());
+  aiInjector.setLocale(locale);
+  console.log(`[KidzWeb] Langue active : ${locale.code} (${locale.name})`);
+
   // Active le DNS filtrant famille en dur (DNS over HTTPS)
   app.configureHostResolver({
     secureDnsMode: 'secure',
