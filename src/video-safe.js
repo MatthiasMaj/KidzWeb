@@ -92,9 +92,12 @@ function applyVideoRequestHeaders(rawUrl, requestHeaders, videoSafeConfig) {
   return nextHeaders;
 }
 
-function buildVideoSafeScript(platformId, platform) {
+function buildVideoSafeScript(platformId, platform, videoLocale) {
   const selectors = platform.hideSelectors || [];
-  const badgeText = platform.badgeText || 'Mode video protege';
+  const badgeText =
+    (videoLocale && (videoLocale[platformId] || videoLocale.default)) ||
+    platform.badgeText ||
+    'Protected video mode';
   const cfg = JSON.stringify({
     platformId,
     css: selectors.length
@@ -149,12 +152,17 @@ function buildVideoSafeScript(platformId, platform) {
 `;
 }
 
-function applyVideoSafeToWebContents(webContents, rawUrl, videoSafeConfig) {
+function applyVideoSafeToWebContents(
+  webContents,
+  rawUrl,
+  videoSafeConfig,
+  videoLocale
+) {
   if (!webContents || webContents.isDestroyed()) return;
   const match = getMatchingVideoPlatform(rawUrl, videoSafeConfig);
   if (!match) return;
 
-  const script = buildVideoSafeScript(match.id, match.platform);
+  const script = buildVideoSafeScript(match.id, match.platform, videoLocale);
   webContents.executeJavaScript(script, true).catch(() => {
     // Ignore si la navigation a change pendant l'injection
   });
