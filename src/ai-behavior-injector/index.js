@@ -8,12 +8,19 @@ const { matchAdapter } = require('./adapters');
  * - Ne journalise jamais le contenu des conversations.
  */
 class AIBehaviorInjector {
-  constructor(aiSitesConfig) {
+  constructor(aiSitesConfig, locale) {
     this.config = aiSitesConfig || { sites: [] };
+    this.locale = locale || null;
+  }
+
+  setLocale(locale) {
+    this.locale = locale || null;
   }
 
   findAdapter(rawUrl) {
-    return matchAdapter(rawUrl, this.config);
+    const localizedRel =
+      this.locale && this.locale.ai ? this.locale.ai.reliability : null;
+    return matchAdapter(rawUrl, this.config, localizedRel);
   }
 
   getUiStatus(rawUrl) {
@@ -38,6 +45,7 @@ class AIBehaviorInjector {
   }
 
   buildScript(adapter) {
+    const aiLocale = (this.locale && this.locale.ai) || {};
     const payload = JSON.stringify({
       siteId: adapter.id,
       siteName: adapter.name,
@@ -45,8 +53,10 @@ class AIBehaviorInjector {
       strategy: adapter.strategy || 'unsupported',
       reliability: adapter.reliability || 'unsupported',
       reliabilityLabel: adapter.reliabilityMeta.short,
-      systemContext: this.config.systemContext || '',
-      shortContext: this.config.shortContext || '',
+      systemContext: aiLocale.systemContext || this.config.systemContext || '',
+      shortContext: aiLocale.shortContext || this.config.shortContext || '',
+      badgeActive: aiLocale.badgeActive || 'Bouclier IA -16 ans',
+      badgeUnsupported: aiLocale.badgeUnsupported || 'Bouclier IA non supporte ici',
     });
 
     return `
@@ -64,8 +74,12 @@ class AIBehaviorInjector {
   }
 
   const urlRegexes = CFG.urlPatterns.map((p) => new RegExp(p, 'i'));
-  const MARKER_FULL = 'CONTEXTE UTILISATEUR - PROTECTION DES MINEURS';
-  const MARKER_SHORT = 'moins de 16 ans';
+  const MARKERS = [
+    'CONTEXTE UTILISATEUR - PROTECTION DES MINEURS',
+    'USER CONTEXT - MINOR PROTECTION',
+    'moins de 16 ans',
+    'under 16',
+  ];
 
   const state = {
     siteId: CFG.siteId,
@@ -94,10 +108,8 @@ class AIBehaviorInjector {
   }
 
   function hasContextMarker(text) {
-    return (
-      typeof text === 'string' &&
-      (text.includes(MARKER_FULL) || text.includes(MARKER_SHORT))
-    );
+    if (typeof text !== 'string') return false;
+    return MARKERS.some((marker) => text.includes(marker));
   }
 
   function prefixFull(text) {
@@ -168,12 +180,12 @@ class AIBehaviorInjector {
     if (!badge) return;
 
     if (CFG.reliability === 'unsupported') {
-      badge.textContent = 'Bouclier IA non supporte ici';
+      badge.textContent = CFG.badgeUnsupported;
       badge.style.background = '#b45309';
       return;
     }
 
-    const base = 'Bouclier IA -16 ans (' + CFG.reliabilityLabel + ')';
+    const base = CFG.badgeActive + ' (' + CFG.reliabilityLabel + ')';
     if (state.injectedCount > 0) {
       badge.textContent = base + ' • ' + state.injectedCount + ' msg';
       badge.style.background =
