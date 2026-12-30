@@ -73,11 +73,28 @@
     <script>
       const params = new URLSearchParams(window.location.search);
       const reason = params.get('reason');
+      const rawLang = (params.get('lang') || navigator.language || 'en').toLowerCase();
+      const isFr = rawLang.startsWith('fr');
+
+      document.documentElement.lang = isFr ? 'fr' : 'en';
+      document.title = isFr ? 'Page non accessible - KidzWeb' : 'Page blocked - KidzWeb';
+
       if (reason === 'video') {
-        document.getElementById('title').textContent = 'Categorie video bloquee';
+        document.getElementById('title').textContent = isFr
+          ? 'Categorie video bloquee'
+          : 'Video category blocked';
+        document.getElementById('message').textContent = isFr
+          ? "Cette section de videos ou de lives n'est pas adaptee dans ce navigateur. Tu peux regarder d'autres videos en toute tranquillite !"
+          : 'This video or live category is not available in this browser. You can keep watching other videos safely!';
+      } else if (!isFr) {
+        document.getElementById('title').textContent = 'Sign-in blocked';
         document.getElementById('message').textContent =
-          'Cette section de videos ou de lives n\'est pas adaptee dans ce navigateur. Tu peux regarder d\'autres videos en toute tranquillite !';
+          'To keep you safe, this browser does not allow creating accounts or signing in. You can keep browsing without logging in or go back.';
       }
+
+      document.getElementById('back-btn').textContent = isFr
+        ? 'Revenir a la page precedente'
+        : 'Go back';
       const domain = params.get('domain');
       if (domain) {
         const el = document.getElementById('domain');
