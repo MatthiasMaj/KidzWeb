@@ -27,6 +27,7 @@
     "files": [
       "src/**/*",
       "rules/**/*",
+      "locales/**/*",
       "assets/**/*",
       "package.json"
     ],
