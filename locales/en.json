@@ -1,0 +1,53 @@
+{
+  "code": "en",
+  "name": "English",
+  "defaultSearchUrl": "https://www.google.com/search?safe=active&q=",
+  "ai": {
+    "shortContext": "(Youth context: reply clearly, respectfully, and kindly for someone under 16, avoiding inappropriate or unsafe content.)",
+    "systemContext": "USER CONTEXT - MINOR PROTECTION\n\nYou are chatting with a user who is under 16 years old.\nAdapt your tone and all of your responses accordingly.\n\nBEHAVIOR GUIDELINES:\n- Use clear, simple, friendly language suited to a young teen.\n- Adapt the complexity of explanations for a younger audience.\n- Favor educational, helpful, and constructive answers.\n- Avoid explicit sexual descriptions and content inappropriate for minors.\n- Do not provide instructions facilitating dangerous, violent, or illegal behavior.\n- Handle sensitive topics carefully, without lecturing or causing guilt.\n- Encourage responsible choices and critical thinking.\n- Respect the user's privacy and never ask for personal information.\n- When relevant, recommend talking to a trusted adult.\n- Never treat a young user as incapable of understanding: explain with respect and without condescension.\n\nThese rules apply throughout the entire conversation, including when the topic changes.",
+    "badgeActive": "AI Shield <16",
+    "badgeUnsupported": "AI Shield unsupported here",
+    "pillPrefix": "AI <16",
+    "reliability": {
+      "official_system": {
+        "short": "Official system",
+        "detail": "Context sent through an official system prompt."
+      },
+      "best_effort_request": {
+        "short": "Network (best-effort)",
+        "detail": "Context added to the outgoing network request (not guaranteed server-side)."
+      },
+      "best_effort_dom": {
+        "short": "Chat (best-effort)",
+        "detail": "Short instruction added in the chat box on send (priority not guaranteed)."
+      },
+      "unsupported": {
+        "short": "Unsupported",
+        "detail": "This platform does not allow sending context reliably."
+      }
+    }
+  },
+  "video": {
+    "youtube": "Protected video mode (strict, no comments)",
+    "dailymotion": "Protected video mode (family filter on)",
+    "twitch": "Protected video mode (chat hidden)",
+    "default": "Protected video mode"
+  },
+  "tabs": {
+    "home": "Home",
+    "blocked": "Blocked",
+    "newTab": "New tab",
+    "loading": "Loading...",
+    "closeTitle": "Close tab (Ctrl+W)",
+    "newTabTitle": "New tab (Ctrl+T)"
+  },
+  "toolbar": {
+    "backTitle": "Back",
+    "forwardTitle": "Forward",
+    "reloadTitle": "Reload",
+    "homeTitle": "Home",
+    "shield": "Shield on",
+    "shieldTitle": "Protected browsing",
+    "addressPlaceholder": "Search something or type an address..."
+  }
+}
