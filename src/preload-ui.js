@@ -15,4 +15,5 @@ contextBridge.exposeInMainWorld('kidBrowser', {
   onTabsState: (callback) => {
     ipcRenderer.on('tabs-state', (_event, state) => callback(state));
   },
+  getI18n: () => ipcRenderer.invoke('ui:get-i18n'),
 });
