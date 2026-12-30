@@ -338,45 +338,46 @@
           <div class="brand-name">Kidz<span>Web</span></div>
         </div>
         <br />
-        <div class="eyebrow">
+        <div class="eyebrow" data-i18n="eyebrow">
           Open source &bull; Zéro config &bull; 100 % gratuit &amp; éphémère
         </div>
-        <h1>Explore le web en couleur,<br />en toute liberté !</h1>
-        <p class="subtitle">
+        <h1 data-i18n="heroTitle">Explore le web en couleur,<br />en toute liberté !</h1>
+        <p class="subtitle" data-i18n="subtitle">
           Ton navigateur pensé pour les moins de 16 ans : recherches filtrées,
           aucun compte à créer, vidéos encadrées et bouclier IA dès le premier
           clic.
         </p>
 
         <div class="search-wrap">
-          <form class="search-box" action="https://www.google.fr/search" method="get">
+          <form id="home-search-form" class="search-box" action="https://www.google.fr/search" method="get">
             <input type="hidden" name="safe" value="active" />
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <input
+              id="home-search-input"
               type="text"
               name="q"
               placeholder="Pose une question ou cherche un sujet..."
               autocomplete="off"
               autofocus
             />
-            <button type="submit">Go !</button>
+            <button id="home-search-btn" type="submit">Go !</button>
           </form>
         </div>
 
         <div class="shields">
-          <span class="shield-chip chip-teal">DNS famille actif</span>
-          <span class="shield-chip chip-blue">SafeSearch verrouillé</span>
-          <span class="shield-chip chip-violet">Zéro compte / login</span>
-          <span class="shield-chip chip-pink">IA contexte -16 ans</span>
-          <span class="shield-chip chip-orange">Vidéo mode restreint</span>
+          <span class="shield-chip chip-teal" data-i18n="chip1">DNS famille actif</span>
+          <span class="shield-chip chip-blue" data-i18n="chip2">SafeSearch verrouillé</span>
+          <span class="shield-chip chip-violet" data-i18n="chip3">Zéro compte / login</span>
+          <span class="shield-chip chip-pink" data-i18n="chip4">IA contexte -16 ans</span>
+          <span class="shield-chip chip-orange" data-i18n="chip5">Vidéo mode restreint</span>
         </div>
       </section>
 
-      <div class="section-title">Explorer &amp; apprendre</div>
-      <section class="grid">
+      <div class="section-title" data-i18n="exploreTitle">Explorer &amp; apprendre</div>
+      <section id="cards-grid" class="grid">
         <a class="card c-vikidia" href="https://fr.vikidia.org">
           <div class="card-icon">V</div>
           <div>
@@ -423,22 +424,65 @@
 
       <section class="features" aria-label="Protections actives">
         <div class="feature f-1">
-          <h3>Protection réseau intégrée</h3>
-          <p>Filtrage DNS famille et SafeSearch forcé sans rien régler sur la box.</p>
+          <h3 data-i18n="f1Title">Protection réseau intégrée</h3>
+          <p data-i18n="f1Body">Filtrage DNS famille et SafeSearch forcé sans rien régler sur la box.</p>
         </div>
         <div class="feature f-2">
-          <h3>Vie privée respectée</h3>
-          <p>Aucun compte, aucun mot de passe enregistré : tout s'efface à la fermeture.</p>
+          <h3 data-i18n="f2Title">Vie privée respectée</h3>
+          <p data-i18n="f2Body">Aucun compte, aucun mot de passe enregistré : tout s'efface à la fermeture.</p>
         </div>
         <div class="feature f-3">
-          <h3>Vidéos &amp; IA encadrées</h3>
-          <p>Commentaires et chats masqués sur YouTube/Twitch et contexte -16 ans transmis aux IA.</p>
+          <h3 data-i18n="f3Title">Vidéos &amp; IA encadrées</h3>
+          <p data-i18n="f3Body">Commentaires et chats masqués sur YouTube/Twitch et contexte -16 ans transmis aux IA.</p>
         </div>
       </section>
     </main>
 
-    <footer>
+    <footer data-i18n="footer">
       KidzWeb &bull; Projet open source sous licence MIT
     </footer>
+    <script>
+      (function () {
+        const params = new URLSearchParams(window.location.search);
+        const rawLang = (params.get('lang') || navigator.language || 'en').toLowerCase();
+        const lang = rawLang.startsWith('fr') ? 'fr' : 'en';
+        if (lang === 'fr') return;
+
+        document.documentElement.lang = 'en';
+        document.title = 'Home — KidzWeb';
+        const copy = {
+          eyebrow: 'Open source &bull; Zero config &bull; 100% free &amp; ephemeral',
+          heroTitle: 'Explore the web in color,<br />safe and free!',
+          subtitle: 'Built for kids and teens under 16: filtered search, no accounts to create, safer videos, and an AI shield from the very first click.',
+          chip1: 'Family DNS on',
+          chip2: 'SafeSearch locked',
+          chip3: 'No account / login',
+          chip4: 'AI <16 context',
+          chip5: 'Restricted video mode',
+          exploreTitle: 'Explore &amp; learn',
+          f1Title: 'Built-in network protection',
+          f1Body: 'Family DNS filtering and forced SafeSearch with zero router setup.',
+          f2Title: 'Privacy by default',
+          f2Body: 'No accounts, no saved passwords: everything clears when you close the app.',
+          f3Title: 'Safer video &amp; AI',
+          f3Body: 'Comments and live chats hidden on YouTube/Twitch, plus <16 context sent to AI tools.',
+          footer: 'KidzWeb &bull; Open source under the MIT License',
+        };
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (copy[key]) el.innerHTML = copy[key];
+        });
+        document.getElementById('home-search-form').action = 'https://www.google.com/search';
+        document.getElementById('home-search-input').placeholder = 'Ask a question or search a topic...';
+        document.getElementById('cards-grid').innerHTML = [
+          '<a class="card c-vikidia" href="https://simple.wikipedia.org"><div class="card-icon">W</div><div><h2>Simple Wikipedia</h2><p>Easy-to-read encyclopedia articles for learning.</p></div></a>',
+          '<a class="card c-lumni" href="https://www.khanacademy.org"><div class="card-icon">K</div><div><h2>Khan Academy</h2><p>Free lessons, quizzes, and science videos.</p></div></a>',
+          '<a class="card c-wiki" href="https://pbskids.org"><div class="card-icon">P</div><div><h2>PBS Kids</h2><p>Educational games and curious discoveries.</p></div></a>',
+          '<a class="card c-gai" href="https://www.google.com/search?udm=50&safe=active&q=Explain+an+interesting+science+topic"><div class="card-icon">&#10022;</div><div><h2>Google AI Mode</h2><p>Ask questions with the &lt;16 protected mode.</p></div></a>',
+          '<a class="card c-chatgpt" href="https://chatgpt.com"><div class="card-icon">&#9673;</div><div><h2>ChatGPT</h2><p>No-account AI assistant with &lt;16 shield.</p></div></a>',
+          '<a class="card c-yt" href="https://www.youtube.com"><div class="card-icon">&#9654;</div><div><h2>YouTube (strict)</h2><p>Restricted mode forced, no comments or Shorts.</p></div></a>',
+        ].join('');
+      })();
+    </script>
   </body>
 </html>
