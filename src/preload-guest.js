@@ -2,6 +2,13 @@
 // Empeche la soumission de formulaires de connexion / mot de passe
 // et affiche un message bienveillant a l'enfant.
 
+const isFrench = (navigator.language || '').toLowerCase().startsWith('fr');
+const PW_WARNING_TEXT = isFrench
+  ? 'Ce navigateur est configure pour naviguer sans compte ni mot de passe. Tu peux continuer a lire librement sans te connecter !'
+  : 'This browser is set up for account-free browsing. You can keep reading freely without signing in!';
+const PW_PLACEHOLDER = isFrench
+  ? 'Desactive (pas de compte)'
+  : 'Disabled (no account)';
 function showPasswordWarning() {
   if (document.getElementById('__kid_safe_pw_banner')) return;
 
@@ -23,8 +30,7 @@ function showPasswordWarning() {
     'text-align:center',
     'box-shadow:0 2px 10px rgba(0,0,0,0.08)',
   ].join(';');
-  banner.textContent =
-    'Ce navigateur est configure pour naviguer sans compte ni mot de passe. Tu peux continuer a lire librement sans te connecter !';
+  banner.textContent = PW_WARNING_TEXT;
 
   document.documentElement.appendChild(banner);
 }
@@ -40,7 +46,7 @@ function guardPasswordForms() {
     input.dataset.kidSafeGuarded = '1';
     input.value = '';
     input.disabled = true;
-    input.placeholder = 'Desactive (pas de compte)';
+    input.placeholder = PW_PLACEHOLDER;
     if (input.form) {
       input.form.addEventListener(
         'submit',
