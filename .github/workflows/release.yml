@@ -37,7 +37,9 @@ jobs:
 
       - name: Build installers (Linux)
         if: matrix.os == 'ubuntu-latest'
-        run: npx electron-builder --linux AppImage deb --publish never
+        run: |
+          chmod +x build/linux/after-install.sh
+          npx electron-builder --linux AppImage deb --publish never
 
       - name: Build installers (Windows)
         if: matrix.os == 'windows-latest'
