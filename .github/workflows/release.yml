@@ -5,6 +5,11 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Tag de release (ex: v0.1.0)'
+        required: false
+        default: 'v0.1.0'
 
 permissions:
   contents: write
@@ -30,20 +35,30 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build & publish installers (Linux)
+      - name: Build installers (Linux)
         if: matrix.os == 'ubuntu-latest'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --linux AppImage deb --publish always
+        run: npx electron-builder --linux AppImage deb --publish never
 
-      - name: Build & publish installers (Windows)
+      - name: Build installers (Windows)
         if: matrix.os == 'windows-latest'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --win nsis --publish always
+        run: npx electron-builder --win nsis --publish never
 
-      - name: Build & publish installers (macOS)
+      - name: Build installers (macOS)
         if: matrix.os == 'macos-latest'
+        run: npx electron-builder --mac dmg zip --arm64 --x64 --publish never
+
+      - name: Upload installers to GitHub Release
+        uses: softprops/action-gh-release@v2
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npx electron-builder --mac dmg zip --arm64 --x64 --publish always
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tag_name: ${{ github.event.inputs.tag_name || github.ref_name }}
+          files: |
+            dist/*.exe
+            dist/*.dmg
+            dist/*.zip
+            dist/*.AppImage
+            dist/*.deb
+            dist/*.yml
+            dist/*.blockmap
+          fail_on_unmatched_files: false
