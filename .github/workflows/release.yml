@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag de release (ex: v0.2.0)'
+        description: 'Tag de release (ex: v0.2.1)'
         required: false
-        default: 'v0.2.0'
+        default: 'v0.2.1'
 
 permissions:
   contents: write
@@ -38,7 +38,7 @@ jobs:
       - name: Build installers (Linux)
         if: matrix.os == 'ubuntu-latest'
         run: |
-          chmod +x build/linux/after-install.sh
+          chmod +x build/linux/after-install.sh build/linux/after-remove.sh
           npx electron-builder --linux AppImage deb --publish never
 
       - name: Build installers (Windows)
