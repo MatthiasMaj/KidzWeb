@@ -1,7 +1,7 @@
 {
   "name": "kidzweb",
   "productName": "KidzWeb",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "description": "Open-source, zero-config kid-safe web browser based on Chromium (family DNS, SafeSearch, no accounts, AI shield).",
   "main": "src/main.js",
   "license": "MIT",
@@ -16,6 +16,7 @@
   "homepage": "https://matthiasmaj.github.io/KidzWeb/",
   "scripts": {
     "start": "electron .",
+    "test": "node --test tests/core.test.js",
     "dist:linux": "electron-builder --linux AppImage deb",
     "dist:win": "electron-builder --win nsis",
     "dist:mac": "electron-builder --mac dmg zip"
@@ -112,6 +113,9 @@
         }
       ]
     }
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
   },
   "devDependencies": {
     "electron": "^34.0.0",
