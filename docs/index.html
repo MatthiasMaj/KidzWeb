@@ -314,6 +314,58 @@
         box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
       }
 
+      .preview-wrap {
+        background: var(--card);
+        border: 2px solid #ffffff;
+        border-radius: 24px;
+        padding: 18px;
+        box-shadow: 0 16px 38px rgba(15, 23, 42, 0.09);
+      }
+
+      .preview-gif {
+        width: 100%;
+        height: auto;
+        display: block;
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        margin-bottom: 14px;
+      }
+
+      .shots-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+
+      .shot-card {
+        display: block;
+        text-decoration: none;
+        color: var(--ink);
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        overflow: hidden;
+        transition: transform 0.14s ease, box-shadow 0.14s ease;
+      }
+
+      .shot-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 22px rgba(15, 23, 42, 0.12);
+      }
+
+      .shot-card img {
+        width: 100%;
+        display: block;
+      }
+
+      .shot-card span {
+        display: block;
+        padding: 8px 12px;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-align: center;
+      }
+
       footer {
         text-align: center;
         padding: 28px 20px 36px;
@@ -372,6 +424,28 @@
               <a id="dl-mac" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">macOS (.dmg)</a>
               <a id="dl-linux-appimage" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Linux (.AppImage)</a>
               <a id="dl-linux-deb" class="os-pill" href="https://github.com/MatthiasMaj/KidzWeb/releases" target="_blank" rel="noopener">Linux (.deb)</a>
+            </div>
+          </div>
+        </section>
+
+        <section id="apercu">
+          <h2 class="section-title" data-i18n="previewTitle">Aperçu du navigateur</h2>
+          <p class="section-sub" data-i18n="previewSub">Une interface colorée et sans distraction, en français et en anglais.</p>
+          <div class="preview-wrap">
+            <img class="preview-gif" src="assets/screenshots/demo.gif" alt="Démo animée de KidzWeb" />
+            <div class="shots-grid">
+              <a class="shot-card" href="assets/screenshots/home-fr.png" target="_blank" rel="noopener">
+                <img src="assets/screenshots/home-fr.png" alt="Accueil KidzWeb en français" />
+                <span data-i18n="shotFr">Accueil (Français)</span>
+              </a>
+              <a class="shot-card" href="assets/screenshots/home-en.png" target="_blank" rel="noopener">
+                <img src="assets/screenshots/home-en.png" alt="KidzWeb home screen in English" />
+                <span data-i18n="shotEn">Accueil (English)</span>
+              </a>
+              <a class="shot-card" href="assets/screenshots/blocked-login.png" target="_blank" rel="noopener">
+                <img src="assets/screenshots/blocked-login.png" alt="Blocage de connexion KidzWeb" />
+                <span data-i18n="shotBlock">Blocage de connexion</span>
+              </a>
             </div>
           </div>
         </section>
@@ -495,6 +569,11 @@
             metaFallback: 'Bientôt disponible — consultez les Releases GitHub pour les derniers installateurs.',
             metaLatest: (tag, name) => (name ? `Dernière version : ${tag} — ${name}` : `Dernière version : ${tag}`),
             featTitle: 'Tout est protégé par défaut',
+            previewTitle: 'Aperçu du navigateur',
+            previewSub: 'Une interface colorée et sans distraction, en français et en anglais.',
+            shotFr: 'Accueil (Français)',
+            shotEn: 'Accueil (English)',
+            shotBlock: 'Blocage de connexion',
             featSub: 'Pas de menu complexe ni 50 réglages à cocher : chaque garde-fou est intégré directement dans le navigateur.',
             f1Title: 'DNS famille intégré',
             f1Body: 'Filtre les contenus adultes dès la couche réseau grâce à Cloudflare for Families (DoH), sans toucher à la box internet.',
@@ -539,6 +618,11 @@
             metaFallback: 'Coming soon — check GitHub Releases for the latest installers.',
             metaLatest: (tag, name) => (name ? `Latest version: ${tag} — ${name}` : `Latest version: ${tag}`),
             featTitle: 'Protected by default',
+            previewTitle: 'Browser preview',
+            previewSub: 'A colorful, distraction-free interface in both French and English.',
+            shotFr: 'Home screen (French)',
+            shotEn: 'Home screen (English)',
+            shotBlock: 'Sign-in blocking page',
             featSub: 'No cluttered menus or 50 toggles to set up: every safeguard is built right into the browser.',
             f1Title: 'Built-in family DNS',
             f1Body: 'Blocks adult domains at the network layer with Cloudflare for Families (DoH), with zero router configuration.',
