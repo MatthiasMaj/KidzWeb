@@ -10,9 +10,13 @@ Navigateur web open source basé sur **Electron / Chromium**, conçu pour permet
 
 ![Démo de KidzWeb](docs/assets/screenshots/demo.gif)
 
-| Accueil (Français) | Accueil (English) | Blocage de connexion |
-| :---: | :---: | :---: |
-| ![Accueil FR](docs/assets/screenshots/home-fr.png) | ![Accueil EN](docs/assets/screenshots/home-en.png) | ![Blocage login](docs/assets/screenshots/blocked-login.png) |
+| Accueil & Carnet | Vikidia |
+| :---: | :---: |
+| ![Accueil](docs/assets/screenshots/home-fr.png) | ![Vikidia](docs/assets/screenshots/vikidia.png) |
+
+| Google SafeSearch | ChatGPT • Bouclier IA -16 ans |
+| :---: | :---: |
+| ![Google SafeSearch](docs/assets/screenshots/google-safe.png) | ![ChatGPT Bouclier IA](docs/assets/screenshots/chatgpt-shield.png) |
 
 ## Protections codées en dur
 
