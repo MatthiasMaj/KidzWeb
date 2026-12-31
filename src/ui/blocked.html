@@ -4,71 +4,97 @@
     <meta charset="UTF-8" />
     <title>Page non accessible - KidzWeb</title>
     <style>
+      :root {
+        --ink: #1e293b;
+        --paper: #fcf8ee;
+        --coral: #fb7185;
+        --blue: #2563eb;
+      }
       body {
         margin: 0;
         min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: #fff7ed;
+        background-color: var(--paper);
+        background-image: radial-gradient(#dfd6c1 1.4px, transparent 1.4px);
+        background-size: 22px 22px;
         font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-        color: #431407;
+        color: var(--ink);
       }
       .card {
         max-width: 520px;
         width: 90%;
         background: #ffffff;
-        border: 1px solid #fed7aa;
+        border: 2.5px solid var(--ink);
         border-radius: 20px;
-        padding: 32px;
-        box-shadow: 0 12px 28px rgba(154, 52, 18, 0.08);
+        overflow: hidden;
+        box-shadow: 6px 6px 0 var(--ink);
         text-align: center;
+      }
+      .stripe {
+        height: 10px;
+        background: var(--coral);
+        border-bottom: 2px solid var(--ink);
+      }
+      .inner {
+        padding: 30px 30px 32px;
       }
       h1 {
         margin: 0 0 12px;
         font-size: 24px;
-        color: #c2410c;
+        font-weight: 900;
+        color: var(--ink);
       }
       p {
         margin: 0 0 20px;
-        color: #7c2d12;
-        line-height: 1.5;
+        color: #475569;
+        line-height: 1.55;
+        font-weight: 500;
       }
       .domain {
         display: inline-block;
-        padding: 4px 10px;
-        border-radius: 8px;
-        background: #ffedd5;
+        padding: 5px 12px;
+        border-radius: 10px;
+        background: #fef3c7;
+        border: 2px solid var(--ink);
         font-family: monospace;
         font-size: 13px;
-        margin-bottom: 18px;
+        font-weight: 700;
+        margin-bottom: 20px;
       }
       button {
-        padding: 10px 20px;
-        border: none;
-        border-radius: 999px;
-        background: #0f766e;
+        padding: 11px 22px;
+        border: 2px solid var(--ink);
+        border-radius: 12px;
+        background: var(--blue);
         color: #ffffff;
         font-size: 14px;
-        font-weight: 600;
+        font-weight: 800;
         cursor: pointer;
+        box-shadow: 3px 3px 0 var(--ink);
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
       }
       button:hover {
-        background: #115e59;
+        transform: translate(-1px, -1px);
+        box-shadow: 4px 4px 0 var(--ink);
       }
     </style>
   </head>
   <body>
     <main class="card">
-      <h1 id="title">Connexion non autorisee</h1>
-      <p id="message">
-        Pour te proteger, ce navigateur ne permet pas de creer un compte ni de
-        se connecter. Tu peux continuer a explorer le site sans t'inscrire ou
-        revenir en arriere.
-      </p>
-      <div id="domain" class="domain" hidden></div>
-      <br />
-      <button id="back-btn" type="button">Revenir a la page precedente</button>
+      <div class="stripe"></div>
+      <div class="inner">
+        <h1 id="title">Connexion non autorisee</h1>
+        <p id="message">
+          Pour te proteger, ce navigateur ne permet pas de creer un compte ni de
+          se connecter. Tu peux continuer a explorer le site sans t'inscrire ou
+          revenir en arriere.
+        </p>
+        <div id="domain" class="domain" hidden></div>
+        <br />
+        <button id="back-btn" type="button">Revenir a la page precedente</button>
+      </div>
     </main>
     <script>
       const params = new URLSearchParams(window.location.search);
