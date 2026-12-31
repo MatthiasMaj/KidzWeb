@@ -1,7 +1,7 @@
 {
   "name": "kidzweb",
   "productName": "KidzWeb",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Open-source, zero-config kid-safe web browser based on Chromium (family DNS, SafeSearch, no accounts, AI shield).",
   "main": "src/main.js",
   "license": "MIT",
