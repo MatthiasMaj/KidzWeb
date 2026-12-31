@@ -31,9 +31,9 @@ modules:
     sources:
       - type: file
         dest-filename: KidzWeb.AppImage
-        url: https://github.com/MatthiasMaj/KidzWeb/releases/download/v0.2.2/KidzWeb-0.2.2.AppImage
+        url: https://github.com/MatthiasMaj/KidzWeb/releases/download/v0.2.3/KidzWeb-0.2.3.AppImage
         # Replace with exact SHA-256 from the release before submitting to Flathub:
-        # sha256sum KidzWeb-0.2.2.AppImage
+        # sha256sum KidzWeb-0.2.3.AppImage
         sha256: REPLACE_WITH_SHA256_OF_APPIMAGE
       - type: file
         path: kidzweb.sh
