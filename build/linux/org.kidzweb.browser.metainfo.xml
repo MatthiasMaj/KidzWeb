@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.kidzweb.browser</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>KidzWeb</name>
+  <summary>Open-source, zero-config kid-safe web browser based on Chromium</summary>
+  <description>
+    <p>
+      KidzWeb is a colorful, open-source Chromium-based web browser built for kids and teens under 16.
+      Every safeguard is built in with zero configuration required.
+    </p>
+    <ul>
+      <li>Forced Cloudflare for Families DNS (DoH) and SafeSearch enabled by default</li>
+      <li>No account creation or sign-in (OAuth/SSO and password forms blocked)</li>
+      <li>Under-16 AI behavior shield across compatible web assistants</li>
+      <li>Protected video mode: strict YouTube without comments or Shorts, Dailymotion family filter, Twitch chat hidden</li>
+      <li>PII Guard warning for email, phone number, and home address inputs</li>
+      <li>Automatic FR/EN language detection, multi-tabs, and 100% ephemeral session</li>
+    </ul>
+  </description>
+
+  <developer id="org.kidzweb">
+    <name>KidzWeb Contributors</name>
+  </developer>
+
+  <launchable type="desktop-id">kidzweb.desktop</launchable>
+
+  <url type="homepage">https://matthiasmaj.github.io/KidzWeb/</url>
+  <url type="bugtracker">https://github.com/MatthiasMaj/KidzWeb/issues</url>
+  <url type="vcs-browser">https://github.com/MatthiasMaj/KidzWeb</url>
+
+  <categories>
+    <category>Network</category>
+    <category>WebBrowser</category>
+    <category>Education</category>
+  </categories>
+
+  <screenshots>
+    <screenshot type="default">
+      <caption>KidzWeb home screen (French)</caption>
+      <image>https://matthiasmaj.github.io/KidzWeb/assets/screenshots/home-fr.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>KidzWeb home screen (English) with AI Shield indicator</caption>
+      <image>https://matthiasmaj.github.io/KidzWeb/assets/screenshots/home-en.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Account and sign-in blocking page</caption>
+      <image>https://matthiasmaj.github.io/KidzWeb/assets/screenshots/blocked-login.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1" />
+
+  <releases>
+    <release version="0.2.0" date="2026-12-31">
+      <description>
+        <p>Auto-updater, background rules updater with schema validation, PII Guard, external protocol blocking, and automated CI tests.</p>
+      </description>
+    </release>
+    <release version="0.1.2" date="2026-12-30">
+      <description>
+        <p>Polished packaging metadata across Linux, Windows NSIS, and macOS DMG.</p>
+      </description>
+    </release>
+    <release version="0.1.1" date="2026-12-30">
+      <description>
+        <p>Linux chrome-sandbox post-install fix, FR/EN i18n, and fullscreen resize fix.</p>
+      </description>
+    </release>
+  </releases>
+</component>
