@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=KidzWeb
+Comment=Open-source kid-safe web browser (under 16)
+Exec=kidzweb %U
+Icon=org.kidzweb.browser
+Terminal=false
+Type=Application
+Categories=Network;WebBrowser;Education;
+StartupWMClass=KidzWeb
