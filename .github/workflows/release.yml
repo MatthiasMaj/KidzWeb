@@ -7,9 +7,9 @@ on:
   workflow_dispatch:
     inputs:
       tag_name:
-        description: 'Tag de release (ex: v0.2.1)'
+        description: 'Tag de release (ex: v0.2.2)'
         required: false
-        default: 'v0.2.1'
+        default: 'v0.2.2'
 
 permissions:
   contents: write
@@ -47,7 +47,19 @@ jobs:
 
       - name: Build installers (macOS)
         if: matrix.os == 'macos-latest'
-        run: npx electron-builder --mac dmg zip --arm64 --x64 --publish never
+        run: |
+          for arch in --arm64 --x64; do
+            attempt=1
+            until npx electron-builder --mac dmg zip $arch --publish never; do
+              if [ $attempt -ge 3 ]; then exit 1; fi
+              echo "macOS build ($arch) failed on attempt $attempt, forcing DMG detach and retrying..."
+              for vol in /Volumes/KidzWeb*; do
+                [ -e "$vol" ] && hdiutil detach -force "$vol" || true
+              done
+              sleep 5
+              attempt=$((attempt + 1))
+            done
+          done
 
       - name: Upload installers to GitHub Release
         uses: softprops/action-gh-release@v2
