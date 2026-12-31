@@ -1,0 +1,45 @@
+app-id: org.kidzweb.browser
+runtime: org.freedesktop.Platform
+runtime-version: '24.08'
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: '24.08'
+command: kidzweb
+
+finish-args:
+  # Network access for web browsing & Cloudflare DoH
+  - --share=network
+  # Display (Wayland + X11 fallback) & GPU acceleration
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --share=ipc
+  - --device=dri
+  # Audio playback for educational videos
+  - --socket=pulseaudio
+  # Note: deliberately NO broad filesystem access, camera, or microphone
+
+modules:
+  - name: kidzweb
+    buildsystem: simple
+    build-commands:
+      - mkdir -p /app/kidzweb
+      - cp -a squashfs-root/. /app/kidzweb/ 2>/dev/null || (chmod +x KidzWeb.AppImage && ./KidzWeb.AppImage --appimage-extract && cp -a squashfs-root/. /app/kidzweb/)
+      - install -Dm755 kidzweb.sh /app/bin/kidzweb
+      - install -Dm644 org.kidzweb.browser.desktop /app/share/applications/org.kidzweb.browser.desktop
+      - install -Dm644 org.kidzweb.browser.metainfo.xml /app/share/metainfo/org.kidzweb.browser.metainfo.xml
+      - install -Dm644 icon.png /app/share/icons/hicolor/512x512/apps/org.kidzweb.browser.png
+    sources:
+      - type: file
+        dest-filename: KidzWeb.AppImage
+        url: https://github.com/MatthiasMaj/KidzWeb/releases/download/v0.2.1/KidzWeb-0.2.1.AppImage
+        # Replace with exact SHA-256 from the release before submitting to Flathub:
+        # sha256sum KidzWeb-0.2.1.AppImage
+        sha256: REPLACE_WITH_SHA256_OF_APPIMAGE
+      - type: file
+        path: kidzweb.sh
+      - type: file
+        path: org.kidzweb.browser.desktop
+      - type: file
+        path: ../linux/org.kidzweb.browser.metainfo.xml
+      - type: file
+        path: ../../assets/icon.png
