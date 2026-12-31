@@ -6,16 +6,12 @@
     <title>Accueil — KidzWeb</title>
     <style>
       :root {
-        --teal: #0d9488;
-        --cyan: #06b6d4;
+        --ink: #1e293b;
+        --muted: #475569;
+        --paper: #fcf8ee;
+        --white: #ffffff;
         --blue: #2563eb;
-        --violet: #7c3aed;
-        --pink: #ec4899;
-        --coral: #f97316;
-        --amber: #f59e0b;
-        --emerald: #10b981;
-        --ink: #0f172a;
-        --muted: #334155;
+        --mint: #34d399;
       }
 
       * {
@@ -27,52 +23,38 @@
         min-height: 100vh;
         font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         color: var(--ink);
-        background:
-          radial-gradient(680px 480px at 8% 10%, rgba(16, 185, 129, 0.34), transparent 62%),
-          radial-gradient(640px 460px at 92% 6%, rgba(124, 58, 237, 0.30), transparent 60%),
-          radial-gradient(700px 500px at 84% 92%, rgba(249, 115, 22, 0.28), transparent 62%),
-          radial-gradient(620px 460px at 14% 88%, rgba(6, 182, 212, 0.30), transparent 60%),
-          linear-gradient(135deg, #ecfeff 0%, #f5f3ff 48%, #fff7ed 100%);
+        background-color: var(--paper);
+        background-image: radial-gradient(#dfd6c1 1.4px, transparent 1.4px);
+        background-size: 22px 22px;
         display: flex;
-        flex-direction: column;
-        overflow-x: hidden;
+        align-items: center;
+        justify-content: center;
+        padding: 28px 20px;
       }
 
       .page {
         width: 100%;
-        max-width: 1000px;
-        margin: 0 auto;
-        padding: 36px 24px 28px;
-        flex: 1;
+        max-width: 680px;
         display: flex;
         flex-direction: column;
-        justify-content: center;
-      }
-
-      .hero {
-        text-align: center;
-        margin-bottom: 32px;
+        align-items: center;
+        gap: 24px;
       }
 
       .brand {
         display: inline-flex;
         align-items: center;
-        gap: 14px;
-        margin-bottom: 16px;
-        padding: 8px 18px 8px 10px;
-        border-radius: 22px;
-        background: rgba(255, 255, 255, 0.78);
-        border: 2px solid rgba(255, 255, 255, 0.95);
-        box-shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
+        gap: 12px;
       }
 
       .brand-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 15px;
-        box-shadow: 0 10px 22px rgba(13, 148, 136, 0.34);
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        border: 2px solid var(--ink);
         object-fit: cover;
-        background: linear-gradient(135deg, #0d9488, #10b981);
+        background: var(--mint);
+        box-shadow: 2px 2px 0 var(--ink);
       }
 
       .brand-name {
@@ -82,72 +64,20 @@
         color: var(--ink);
       }
 
-      .brand-name span {
-        background: linear-gradient(90deg, var(--teal), var(--blue), var(--violet));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .eyebrow {
-        display: inline-flex;
-        align-items: center;
-        gap: 7px;
-        padding: 6px 14px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #0d9488, #2563eb, #7c3aed);
-        color: #ffffff;
-        font-size: 12px;
-        font-weight: 700;
-        letter-spacing: 0.01em;
-        box-shadow: 0 6px 18px rgba(37, 99, 235, 0.25);
-        margin-bottom: 14px;
-      }
-
-      h1 {
-        margin: 0 0 12px;
-        font-size: clamp(32px, 4.8vw, 48px);
-        line-height: 1.08;
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        background: linear-gradient(100deg, #0f766e 0%, #2563eb 38%, #7c3aed 68%, #ec4899 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-      }
-
-      .subtitle {
-        margin: 0 auto 26px;
-        max-width: 640px;
-        font-size: 16px;
-        font-weight: 500;
-        line-height: 1.55;
-        color: var(--muted);
-      }
-
-      .search-wrap {
-        max-width: 660px;
-        margin: 0 auto 22px;
-        padding: 3px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, #10b981, #06b6d4, #6366f1, #ec4899, #f59e0b);
-        box-shadow: 0 16px 36px rgba(99, 102, 241, 0.22);
-      }
-
       .search-box {
+        width: 100%;
         display: flex;
         align-items: center;
         gap: 10px;
-        padding: 7px 7px 7px 18px;
-        border-radius: 999px;
-        background: #ffffff;
+        padding: 8px 8px 8px 18px;
+        background: var(--white);
+        border: 2.5px solid var(--ink);
+        border-radius: 16px;
+        box-shadow: 5px 5px 0 var(--ink);
       }
 
-      .search-box svg {
-        width: 22px;
-        height: 22px;
-        color: var(--violet);
-        flex-shrink: 0;
+      .search-box:focus-within {
+        border-color: var(--blue);
       }
 
       .search-box input {
@@ -155,292 +85,214 @@
         border: none;
         outline: none;
         font-size: 16px;
-        font-weight: 500;
+        font-weight: 600;
         color: var(--ink);
         background: transparent;
         min-width: 0;
       }
 
+      .search-box input::placeholder {
+        color: #64748b;
+        font-weight: 500;
+      }
+
       .search-box button {
-        border: none;
-        border-radius: 999px;
-        padding: 11px 24px;
-        font-size: 14px;
+        border: 2px solid var(--ink);
+        border-radius: 11px;
+        padding: 11px 22px;
+        font-size: 15px;
         font-weight: 800;
-        color: #ffffff;
-        background: linear-gradient(135deg, #f97316, #ec4899, #7c3aed);
+        color: var(--white);
+        background: var(--blue);
         cursor: pointer;
         white-space: nowrap;
-        box-shadow: 0 8px 18px rgba(236, 72, 153, 0.30);
-        transition: transform 0.14s ease, filter 0.14s ease;
+        box-shadow: 2px 2px 0 var(--ink);
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
       }
 
       .search-box button:hover {
-        filter: brightness(1.06);
-        transform: translateY(-1px) scale(1.02);
+        transform: translate(-1px, -1px);
+        box-shadow: 3px 3px 0 var(--ink);
       }
 
-      .shields {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 8px;
+      .search-box button:active {
+        transform: translate(1px, 1px);
+        box-shadow: 1px 1px 0 var(--ink);
       }
 
-      .shield-chip {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 6px 13px;
-        border-radius: 999px;
-        font-size: 12.5px;
-        font-weight: 700;
-        color: #ffffff;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
-      }
-
-      .chip-teal { background: linear-gradient(135deg, #0d9488, #10b981); }
-      .chip-blue { background: linear-gradient(135deg, #0284c7, #2563eb); }
-      .chip-violet { background: linear-gradient(135deg, #7c3aed, #a855f7); }
-      .chip-pink { background: linear-gradient(135deg, #db2777, #ec4899); }
-      .chip-orange { background: linear-gradient(135deg, #ea580c, #f59e0b); }
-
-      .section-title {
-        margin: 8px 0 14px;
-        font-size: 13px;
-        font-weight: 800;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: #4338ca;
-      }
-
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: 15px;
-        margin-bottom: 22px;
-      }
-
-      .card {
-        display: flex;
-        align-items: flex-start;
-        gap: 13px;
-        padding: 16px;
+      .notebook-card {
+        width: 100%;
+        background: var(--white);
+        border: 2.5px solid var(--ink);
         border-radius: 18px;
-        text-decoration: none;
-        color: #ffffff;
-        position: relative;
+        box-shadow: 5px 5px 0 var(--ink);
         overflow: hidden;
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
-        transition: transform 0.16s ease, box-shadow 0.16s ease;
       }
 
-      .card::after {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(255, 255, 255, 0));
-        pointer-events: none;
-      }
-
-      .card:hover {
-        transform: translateY(-4px) scale(1.015);
-        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.2);
-      }
-
-      .c-vikidia { background: linear-gradient(135deg, #0d9488 0%, #10b981 100%); }
-      .c-lumni { background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%); }
-      .c-wiki { background: linear-gradient(135deg, #059669 0%, #22c55e 100%); }
-      .c-gai { background: linear-gradient(135deg, #f59e0b 0%, #f97316 100%); }
-      .c-chatgpt { background: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%); }
-      .c-yt { background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%); }
-
-      .card-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 13px;
+      .win-bar {
         display: flex;
         align-items: center;
-        justify-content: center;
-        flex-shrink: 0;
-        font-size: 20px;
-        font-weight: 900;
-        background: rgba(255, 255, 255, 0.24);
-        border: 1px solid rgba(255, 255, 255, 0.45);
-        color: #ffffff;
+        gap: 8px;
+        padding: 9px 14px;
+        background: #f4eee1;
+        border-bottom: 2px solid var(--ink);
       }
 
-      .card h2 {
-        margin: 0 0 4px;
-        font-size: 16px;
-        font-weight: 800;
-        color: #ffffff;
+      .win-dots {
+        display: flex;
+        gap: 6px;
       }
 
-      .card p {
-        margin: 0;
+      .win-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 999px;
+        border: 1.5px solid var(--ink);
+      }
+
+      .d-red { background: #fb7185; }
+      .d-yel { background: #facc15; }
+      .d-grn { background: #34d399; }
+
+      .win-title {
+        margin-left: 6px;
         font-size: 12.5px;
-        line-height: 1.4;
-        color: rgba(255, 255, 255, 0.92);
+        font-weight: 800;
+        color: var(--ink);
       }
 
-      .features {
+      .lined-body {
+        padding: 18px;
+        background-color: #fffdf8;
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 27px,
+          #efe6d4 28px
+        );
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        grid-template-columns: repeat(3, 1fr);
         gap: 12px;
-        padding: 16px 18px;
-        border-radius: 20px;
-        background: rgba(255, 255, 255, 0.80);
-        border: 2px solid rgba(255, 255, 255, 0.95);
-        box-shadow: 0 10px 26px rgba(15, 23, 42, 0.06);
       }
 
-      .feature {
-        padding: 8px 12px;
-        border-radius: 14px;
-      }
-
-      .f-1 { background: #ccfbf1; color: #115e59; }
-      .f-2 { background: #e0e7ff; color: #3730a3; }
-      .f-3 { background: #fce7f3; color: #9d174d; }
-
-      .feature h3 {
-        margin: 0 0 4px;
+      .quick-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 12px 12px;
+        border-radius: 12px;
+        background: var(--white);
+        border: 2px solid var(--ink);
+        text-decoration: none;
+        color: var(--ink);
         font-size: 14px;
         font-weight: 800;
+        box-shadow: 2.5px 2.5px 0 var(--ink);
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
       }
 
-      .feature p {
-        margin: 0;
-        font-size: 12.5px;
-        line-height: 1.42;
-        opacity: 0.9;
+      .quick-link:hover {
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 4px 4px 0 var(--ink);
       }
 
-      footer {
-        text-align: center;
-        padding: 10px 24px 20px;
-        font-size: 12.5px;
+      .q-badge {
+        width: 32px;
+        height: 32px;
+        border-radius: 9px;
+        border: 1.8px solid var(--ink);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 15px;
+        font-weight: 900;
+        flex-shrink: 0;
+        color: var(--ink);
+      }
+
+      .b-blue { background: #93c5fd; }
+      .b-mint { background: #6ee7b7; }
+      .b-yellow { background: #fde047; }
+      .b-coral { background: #fda4af; }
+      .b-violet { background: #c4b5fd; }
+      .b-orange { background: #fdba74; }
+
+      .quick-sub {
+        display: block;
+        font-size: 11px;
         font-weight: 600;
-        color: #475569;
+        color: var(--muted);
+      }
+
+      @media (max-width: 640px) {
+        .lined-body {
+          grid-template-columns: repeat(2, 1fr);
+        }
       }
     </style>
   </head>
   <body>
     <main class="page">
-      <section class="hero">
-        <div class="brand">
-          <img
-            class="brand-icon"
-            src="../../assets/icon.png"
-            alt="Logo KidzWeb"
-          />
-          <div class="brand-name">Kidz<span>Web</span></div>
-        </div>
-        <br />
-        <div class="eyebrow" data-i18n="eyebrow">
-          Open source &bull; Zéro config &bull; 100 % gratuit &amp; éphémère
-        </div>
-        <h1 data-i18n="heroTitle">Explore le web en couleur,<br />en toute liberté !</h1>
-        <p class="subtitle" data-i18n="subtitle">
-          Ton navigateur pensé pour les moins de 16 ans : recherches filtrées,
-          aucun compte à créer, vidéos encadrées et bouclier IA dès le premier
-          clic.
-        </p>
+      <div class="brand">
+        <img
+          class="brand-icon"
+          src="../../assets/icon.png"
+          alt="Logo KidzWeb"
+        />
+        <span class="brand-name">KidzWeb</span>
+      </div>
 
-        <div class="search-wrap">
-          <form id="home-search-form" class="search-box" action="https://www.google.fr/search" method="get">
-            <input type="hidden" name="safe" value="active" />
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <circle cx="11" cy="11" r="8" />
-              <line x1="21" y1="21" x2="16.65" y2="16.65" />
-            </svg>
-            <input
-              id="home-search-input"
-              type="text"
-              name="q"
-              placeholder="Pose une question ou cherche un sujet..."
-              autocomplete="off"
-              autofocus
-            />
-            <button id="home-search-btn" type="submit">Go !</button>
-          </form>
-        </div>
+      <form id="home-search-form" class="search-box" action="https://www.google.fr/search" method="get">
+        <input type="hidden" name="safe" value="active" />
+        <input
+          id="home-search-input"
+          type="text"
+          name="q"
+          placeholder="Pose une question ou cherche un sujet..."
+          autocomplete="off"
+          autofocus
+        />
+        <button id="home-search-btn" type="submit" data-i18n="searchBtn">Chercher</button>
+      </form>
 
-        <div class="shields">
-          <span class="shield-chip chip-teal" data-i18n="chip1">DNS famille actif</span>
-          <span class="shield-chip chip-blue" data-i18n="chip2">SafeSearch verrouillé</span>
-          <span class="shield-chip chip-violet" data-i18n="chip3">Zéro compte / login</span>
-          <span class="shield-chip chip-pink" data-i18n="chip4">IA contexte -16 ans</span>
-          <span class="shield-chip chip-orange" data-i18n="chip5">Vidéo mode restreint</span>
+      <section class="notebook-card" aria-label="Carnet d'exploration">
+        <div class="win-bar">
+          <div class="win-dots">
+            <span class="win-dot d-red"></span>
+            <span class="win-dot d-yel"></span>
+            <span class="win-dot d-grn"></span>
+          </div>
+          <span class="win-title" data-i18n="notebookTitle">Carnet d'exploration</span>
         </div>
-      </section>
-
-      <div class="section-title" data-i18n="exploreTitle">Explorer &amp; apprendre</div>
-      <section id="cards-grid" class="grid">
-        <a class="card c-vikidia" href="https://fr.vikidia.org">
-          <div class="card-icon">V</div>
-          <div>
-            <h2>Vikidia</h2>
-            <p>L'encyclopédie libre écrite pour les 8–13 ans.</p>
-          </div>
-        </a>
-        <a class="card c-lumni" href="https://www.lumni.fr">
-          <div class="card-icon">L</div>
-          <div>
-            <h2>Lumni</h2>
-            <p>Cours, quiz et vidéos éducatives pour réviser.</p>
-          </div>
-        </a>
-        <a class="card c-wiki" href="https://fr.wikipedia.org">
-          <div class="card-icon">W</div>
-          <div>
-            <h2>Wikipédia</h2>
-            <p>Des millions d'articles pour tes recherches.</p>
-          </div>
-        </a>
-        <a class="card c-gai" href="https://www.google.fr/search?udm=50&safe=active&q=Explique+un+sujet+interessant">
-          <div class="card-icon">&#10022;</div>
-          <div>
-            <h2>Google Mode IA</h2>
-            <p>Pose tes questions avec le mode protégé -16 ans.</p>
-          </div>
-        </a>
-        <a class="card c-chatgpt" href="https://chatgpt.com">
-          <div class="card-icon">&#9673;</div>
-          <div>
-            <h2>ChatGPT</h2>
-            <p>Assistant IA sans compte avec bouclier -16 ans.</p>
-          </div>
-        </a>
-        <a class="card c-yt" href="https://www.youtube.com">
-          <div class="card-icon">&#9654;</div>
-          <div>
-            <h2>YouTube (strict)</h2>
-            <p>Mode restreint forcé, sans commentaires ni Shorts.</p>
-          </div>
-        </a>
-      </section>
-
-      <section class="features" aria-label="Protections actives">
-        <div class="feature f-1">
-          <h3 data-i18n="f1Title">Protection réseau intégrée</h3>
-          <p data-i18n="f1Body">Filtrage DNS famille et SafeSearch forcé sans rien régler sur la box.</p>
-        </div>
-        <div class="feature f-2">
-          <h3 data-i18n="f2Title">Vie privée respectée</h3>
-          <p data-i18n="f2Body">Aucun compte, aucun mot de passe enregistré : tout s'efface à la fermeture.</p>
-        </div>
-        <div class="feature f-3">
-          <h3 data-i18n="f3Title">Vidéos &amp; IA encadrées</h3>
-          <p data-i18n="f3Body">Commentaires et chats masqués sur YouTube/Twitch et contexte -16 ans transmis aux IA.</p>
+        <div id="cards-grid" class="lined-body">
+          <a class="quick-link" href="https://fr.vikidia.org">
+            <span class="q-badge b-mint">V</span>
+            <span>Vikidia<span class="quick-sub">Encyclopédie 8–13</span></span>
+          </a>
+          <a class="quick-link" href="https://www.lumni.fr">
+            <span class="q-badge b-blue">L</span>
+            <span>Lumni<span class="quick-sub">Cours &amp; quiz</span></span>
+          </a>
+          <a class="quick-link" href="https://fr.wikipedia.org">
+            <span class="q-badge b-yellow">W</span>
+            <span>Wikipédia<span class="quick-sub">Articles libres</span></span>
+          </a>
+          <a class="quick-link" href="https://www.google.fr/search?udm=50&safe=active&q=Explique+un+sujet+interessant">
+            <span class="q-badge b-orange">&#10022;</span>
+            <span>Google IA<span class="quick-sub">Mode -16 ans</span></span>
+          </a>
+          <a class="quick-link" href="https://chatgpt.com">
+            <span class="q-badge b-violet">&#9673;</span>
+            <span>ChatGPT<span class="quick-sub">Bouclier -16 ans</span></span>
+          </a>
+          <a class="quick-link" href="https://www.youtube.com">
+            <span class="q-badge b-coral">&#9654;</span>
+            <span>YouTube<span class="quick-sub">Strict, sans Shorts</span></span>
+          </a>
         </div>
       </section>
     </main>
 
-    <footer data-i18n="footer">
-      KidzWeb &bull; Projet open source sous licence MIT
-    </footer>
     <script>
       (function () {
         const params = new URLSearchParams(window.location.search);
@@ -450,37 +302,17 @@
 
         document.documentElement.lang = 'en';
         document.title = 'Home — KidzWeb';
-        const copy = {
-          eyebrow: 'Open source &bull; Zero config &bull; 100% free &amp; ephemeral',
-          heroTitle: 'Explore the web in color,<br />safe and free!',
-          subtitle: 'Built for kids and teens under 16: filtered search, no accounts to create, safer videos, and an AI shield from the very first click.',
-          chip1: 'Family DNS on',
-          chip2: 'SafeSearch locked',
-          chip3: 'No account / login',
-          chip4: 'AI <16 context',
-          chip5: 'Restricted video mode',
-          exploreTitle: 'Explore &amp; learn',
-          f1Title: 'Built-in network protection',
-          f1Body: 'Family DNS filtering and forced SafeSearch with zero router setup.',
-          f2Title: 'Privacy by default',
-          f2Body: 'No accounts, no saved passwords: everything clears when you close the app.',
-          f3Title: 'Safer video &amp; AI',
-          f3Body: 'Comments and live chats hidden on YouTube/Twitch, plus <16 context sent to AI tools.',
-          footer: 'KidzWeb &bull; Open source under the MIT License',
-        };
-        document.querySelectorAll('[data-i18n]').forEach((el) => {
-          const key = el.getAttribute('data-i18n');
-          if (copy[key]) el.innerHTML = copy[key];
-        });
+        document.getElementById('home-search-btn').textContent = 'Search';
         document.getElementById('home-search-form').action = 'https://www.google.com/search';
         document.getElementById('home-search-input').placeholder = 'Ask a question or search a topic...';
+        document.querySelector('[data-i18n="notebookTitle"]').textContent = 'Explorer notebook';
         document.getElementById('cards-grid').innerHTML = [
-          '<a class="card c-vikidia" href="https://simple.wikipedia.org"><div class="card-icon">W</div><div><h2>Simple Wikipedia</h2><p>Easy-to-read encyclopedia articles for learning.</p></div></a>',
-          '<a class="card c-lumni" href="https://www.khanacademy.org"><div class="card-icon">K</div><div><h2>Khan Academy</h2><p>Free lessons, quizzes, and science videos.</p></div></a>',
-          '<a class="card c-wiki" href="https://pbskids.org"><div class="card-icon">P</div><div><h2>PBS Kids</h2><p>Educational games and curious discoveries.</p></div></a>',
-          '<a class="card c-gai" href="https://www.google.com/search?udm=50&safe=active&q=Explain+an+interesting+science+topic"><div class="card-icon">&#10022;</div><div><h2>Google AI Mode</h2><p>Ask questions with the &lt;16 protected mode.</p></div></a>',
-          '<a class="card c-chatgpt" href="https://chatgpt.com"><div class="card-icon">&#9673;</div><div><h2>ChatGPT</h2><p>No-account AI assistant with &lt;16 shield.</p></div></a>',
-          '<a class="card c-yt" href="https://www.youtube.com"><div class="card-icon">&#9654;</div><div><h2>YouTube (strict)</h2><p>Restricted mode forced, no comments or Shorts.</p></div></a>',
+          '<a class="quick-link" href="https://simple.wikipedia.org"><span class="q-badge b-mint">W</span><span>Simple Wiki<span class="quick-sub">Easy articles</span></span></a>',
+          '<a class="quick-link" href="https://www.khanacademy.org"><span class="q-badge b-blue">K</span><span>Khan Academy<span class="quick-sub">Lessons &amp; quiz</span></span></a>',
+          '<a class="quick-link" href="https://pbskids.org"><span class="q-badge b-yellow">P</span><span>PBS Kids<span class="quick-sub">Fun learning</span></span></a>',
+          '<a class="quick-link" href="https://www.google.com/search?udm=50&safe=active&q=Explain+an+interesting+science+topic"><span class="q-badge b-orange">&#10022;</span><span>Google AI<span class="quick-sub">Under-16 mode</span></span></a>',
+          '<a class="quick-link" href="https://chatgpt.com"><span class="q-badge b-violet">&#9673;</span><span>ChatGPT<span class="quick-sub">Under-16 shield</span></span></a>',
+          '<a class="quick-link" href="https://www.youtube.com"><span class="q-badge b-coral">&#9654;</span><span>YouTube<span class="quick-sub">Strict, no Shorts</span></span></a>',
         ].join('');
       })();
     </script>
