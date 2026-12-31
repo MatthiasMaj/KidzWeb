@@ -1,7 +1,7 @@
 {
   "name": "kidzweb",
   "productName": "KidzWeb",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Open-source, zero-config kid-safe web browser based on Chromium (family DNS, SafeSearch, no accounts, AI shield).",
   "main": "src/main.js",
   "license": "MIT",
@@ -54,6 +54,12 @@
       "description": "KidzWeb is an open-source Chromium-based browser built for kids and teens under 16: family DNS, forced SafeSearch, no account creation, under-16 AI shield, and safer video mode.",
       "maintainer": "KidzWeb <https://github.com/MatthiasMaj/KidzWeb>",
       "vendor": "KidzWeb",
+      "extraResources": [
+        {
+          "from": "build/linux/org.kidzweb.browser.metainfo.xml",
+          "to": "org.kidzweb.browser.metainfo.xml"
+        }
+      ],
       "desktop": {
         "entry": {
           "Name": "KidzWeb",
@@ -64,6 +70,7 @@
     },
     "deb": {
       "afterInstall": "build/linux/after-install.sh",
+      "afterRemove": "build/linux/after-remove.sh",
       "packageCategory": "net",
       "priority": "optional"
     },
@@ -95,23 +102,7 @@
       "category": "public.app-category.education"
     },
     "dmg": {
-      "title": "KidzWeb ${version}",
-      "window": {
-        "width": 540,
-        "height": 380
-      },
-      "contents": [
-        {
-          "x": 140,
-          "y": 190
-        },
-        {
-          "x": 400,
-          "y": 190,
-          "type": "link",
-          "path": "/Applications"
-        }
-      ]
+      "title": "KidzWeb ${version}"
     }
   },
   "dependencies": {
