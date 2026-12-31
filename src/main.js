@@ -11,10 +11,13 @@ const {
 
 const {
   loadRules,
+  isAllowedWebProtocol,
+  getUrlProtocol,
   matchesBlockedAuth,
   rewriteSafeSearch,
   rewriteGoogleAiModeQuery,
 } = require('./rules-loader');
+const { updateRulesCache } = require('./rules-updater');
 const { AIBehaviorInjector } = require('./ai-behavior-injector');
 const {
   getVideoRedirectOrBlock,
@@ -36,7 +39,7 @@ const BLOCKED_BASE_URL = pathToFileURL(
 // Force Cloudflare for Families (DoH) pour bloquer les contenus adultes des le niveau DNS
 const FAMILY_DOH_SERVER = 'https://family.cloudflare-dns.com/dns-query';
 
-const rules = loadRules();
+let rules = loadRules();
 let locale = loadLocale('en');
 const aiInjector = new AIBehaviorInjector(rules.aiSites, locale);
 
@@ -210,6 +213,13 @@ function sendNavState() {
 function navigateTab(tab, targetUrl) {
   if (!tab || tab.view.webContents.isDestroyed()) return;
 
+  if (!isInternalUrl(targetUrl) && !isAllowedWebProtocol(targetUrl)) {
+    console.log(
+      `[KidSafe Block] External protocol blocked: ${getUrlProtocol(targetUrl)}`
+    );
+    return;
+  }
+
   const authMatch = matchesBlockedAuth(targetUrl, rules.blockedAuth);
   if (authMatch) {
     tab.view.webContents.loadURL(buildBlockedUrl('auth', authMatch.domain));
@@ -295,17 +305,31 @@ function createTab(initialUrl = HOME_URL, switchTo = true) {
   const wc = view.webContents;
   lockDownShortcuts(wc);
 
-  // Empeche les popups OAuth : bloque les liens auth, ouvre les liens autorises dans un nouvel onglet
+  // Empeche les popups OAuth et les protocoles externes (discord:, steam:, mailto:, etc.)
   wc.setWindowOpenHandler(({ url }) => {
-    if (url && /^https?:\/\//i.test(url)) {
+    if (url && isAllowedWebProtocol(url)) {
       const authMatch = matchesBlockedAuth(url, rules.blockedAuth);
       if (authMatch) {
         wc.loadURL(buildBlockedUrl('auth', authMatch.domain));
       } else {
         createTab(url, true);
       }
+    } else if (url) {
+      console.log(
+        `[KidSafe Block] External popup protocol blocked: ${getUrlProtocol(url)}`
+      );
     }
     return { action: 'deny' };
+  });
+
+  // Bloque toute tentative de navigation vers un protocole externe
+  wc.on('will-navigate', (event, url) => {
+    if (!isInternalUrl(url) && !isAllowedWebProtocol(url)) {
+      event.preventDefault();
+      console.log(
+        `[KidSafe Block] External navigation blocked: ${getUrlProtocol(url)}`
+      );
+    }
   });
 
   const refreshIfActive = () => {
@@ -402,12 +426,25 @@ function configureGuestSession() {
     item.cancel();
   });
 
-  // Filtrage reseau : blocage login/signup/OAuth + SafeSearch force
+  // Filtrage reseau : protocoles externes + blocage login/signup/OAuth + SafeSearch force
   guestSession.webRequest.onBeforeRequest((details, callback) => {
     const { url, resourceType, webContentsId } = details;
 
-    if (isInternalUrl(url) || url.startsWith('data:') || url.startsWith('about:')) {
+    if (
+      isInternalUrl(url) ||
+      url.startsWith('data:') ||
+      url.startsWith('blob:') ||
+      url.startsWith('about:')
+    ) {
       callback({});
+      return;
+    }
+
+    if (!isAllowedWebProtocol(url)) {
+      console.log(
+        `[KidSafe Block] Request protocol blocked: ${getUrlProtocol(url)}`
+      );
+      callback({ cancel: true });
       return;
     }
 
@@ -559,11 +596,65 @@ ipcMain.on('ui:close-tab', (_event, tabId) => {
   closeTab(Number(tabId));
 });
 
+function setupAutoUpdater() {
+  if (!app.isPackaged) return;
+  try {
+    const { autoUpdater } = require('electron-updater');
+    autoUpdater.autoDownload = true;
+    autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.on('update-available', (info) => {
+      console.log(`[KidzWeb Update] Version ${info.version} disponible.`);
+    });
+    autoUpdater.on('update-downloaded', (info) => {
+      console.log(
+        `[KidzWeb Update] Version ${info.version} prete (installee a la fermeture).`
+      );
+    });
+    autoUpdater.on('error', (err) => {
+      console.log(
+        `[KidzWeb Update] Verification ignoree: ${
+          err && err.message ? err.message : 'hors-ligne'
+        }`
+      );
+    });
+    autoUpdater.checkForUpdates().catch(() => {});
+  } catch (err) {
+    console.log(
+      `[KidzWeb Update] Module indisponible: ${
+        err && err.message ? err.message : 'erreur'
+      }`
+    );
+  }
+}
+
+function refreshRulesInBackground() {
+  const cacheDir = path.join(app.getPath('userData'), 'rules-cache');
+  // Charge immediatement le cache existant (avec fallback sur les regles integrees)
+  rules = loadRules({ cacheDir });
+  aiInjector.config = rules.aiSites;
+
+  // Rafraichit en arriere-plan sans jamais bloquer le demarrage
+  updateRulesCache(cacheDir)
+    .then(({ updated }) => {
+      if (updated.length > 0) {
+        rules = loadRules({ cacheDir });
+        aiInjector.config = rules.aiSites;
+        console.log(`[KidzWeb Rules] Regles mises a jour: ${updated.join(', ')}`);
+      }
+    })
+    .catch(() => {
+      // Silencieux si hors-ligne
+    });
+}
+
 app.whenReady().then(() => {
   // Detecte automatiquement la langue du systeme (FR / EN)
   locale = loadLocale(app.getLocale());
   aiInjector.setLocale(locale);
   console.log(`[KidzWeb] Langue active : ${locale.code} (${locale.name})`);
+
+  refreshRulesInBackground();
+  setupAutoUpdater();
 
   // Active le DNS filtrant famille en dur (DNS over HTTPS)
   app.configureHostResolver({
