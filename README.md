@@ -4,6 +4,15 @@ Navigateur web open source basé sur **Electron / Chromium**, conçu pour permet
 
 - Site officiel & téléchargement : https://matthiasmaj.github.io/KidzWeb/
 - Releases & installateurs (Windows / macOS / Linux) : https://github.com/MatthiasMaj/KidzWeb/releases
+- Guide Flathub / Flatpak : [docs/FLATHUB.md](docs/FLATHUB.md)
+
+## Aperçu
+
+![Démo de KidzWeb](docs/assets/screenshots/demo.gif)
+
+| Accueil (Français) | Accueil (English) | Blocage de connexion |
+| :---: | :---: | :---: |
+| ![Accueil FR](docs/assets/screenshots/home-fr.png) | ![Accueil EN](docs/assets/screenshots/home-en.png) | ![Blocage login](docs/assets/screenshots/blocked-login.png) |
 
 ## Protections codées en dur
 
